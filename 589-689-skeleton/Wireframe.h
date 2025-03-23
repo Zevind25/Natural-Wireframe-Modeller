@@ -2,6 +2,6 @@
 
 void ConvertModelToWireframe(ModelInfo* model);
 
-void ConvertModelToNaturalWireframe();
+void ConvertModelToNaturalWireframe(float wireIncrement);
 
-void RandomizeWireframe(bool isNaturalWireframe);
+void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement);

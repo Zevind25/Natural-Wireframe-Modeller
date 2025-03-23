@@ -366,9 +366,9 @@ int main() {
 				
 				//1 is regular, 2 is natural
 				if(selectedModeIndex == 1) {
-					RandomizeWireframe(false);
+					RandomizeWireframe(false, wireIncrement);
 				}else if (selectedModeIndex == 2) {
-					RandomizeWireframe(true);
+					RandomizeWireframe(true, wireIncrement);
 				}
 			}
 		}
