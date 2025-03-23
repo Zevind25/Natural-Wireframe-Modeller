@@ -9,15 +9,15 @@
 // Window.h `#include`s ImGui, GLFW, and glad in correct order.
 #include "Window.h"
 
-#include "Geometry.h"
+//my includes
+#include "Wireframe.h"
+
 #include "GLDebug.h"
 #include "Log.h"
 #include "ShaderProgram.h"
 #include "Shader.h"
 #include "Texture.h"
 #include "Camera.h"
-
-#include "GeomLoaderForOBJ.h"
 
 #include "glm/glm.hpp"
 #include "glm/gtc/type_ptr.hpp"
@@ -156,33 +156,6 @@ private:
 
 };
 
-// You may want to make your own class to replace this one.
-class ModelInfo {
-public:
-	ModelInfo(std::string fileName)
-		: fileName(fileName)
-	{
-		// Uses our .obj loader (relying on the tinyobjloader library).
-		cpuGeom = GeomLoaderForOBJ::loadIntoCPUGeometry(fileName);
-		gpuGeom.bind();
-		gpuGeom.setVerts(cpuGeom.verts);
-		gpuGeom.setNormals(cpuGeom.normals);
-		gpuGeom.setUVs(cpuGeom.uvs);
-	}
-
-	void bind() { gpuGeom.bind(); }
-
-	size_t numVerts() { return cpuGeom.verts.size(); }
-
-	bool hasUVs() { return (cpuGeom.uvs.size() > 0); }
-
-private:
-	std::string fileName;
-	CPU_Geometry cpuGeom;
-	GPU_Geometry gpuGeom;
-};
-
-
 int main() {
 	Log::debug("Starting main");
 
@@ -210,9 +183,10 @@ int main() {
 	// We have to use .at() and .emplace() instead of "[]" notation.
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
-	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
-	models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
-	models.emplace("Torus", ModelInfo("../models/torus.obj"));
+	models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
+	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
+	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
+	// models.emplace("Torus", ModelInfo("../models/torus.obj"));
 
 	//TODO: (if i want to later) for each loop going through all the files in the models folder and auto adding them to correct lists
 
@@ -238,6 +212,7 @@ int main() {
 	bool texExistence = models.at(selectedModelName).hasUVs();
 
 	// Some variables for shading that ImGui may alter.
+	bool enableLightingControls = false;
 	glm::vec3 lightPos(0.f, 35.f, -35.f);
 	glm::vec3 lightCol(1.f);
 	glm::vec3 diffuseCol(1.f, 0.f, 0.f);
@@ -250,6 +225,11 @@ int main() {
 	int selectedModeIndex = 0;
 	std::string selectedModeName = mode.at(selectedModeIndex);
 
+	int wireRoundness = 4;
+	int wireRoundMax = 10;
+	float wireIncrement = 0.1;
+	float wireIncMin = 0.01;
+	float wireIncMax = 1.0;
 	bool regenerateWireframe = false;
 	bool editPointMode = false;
 	bool exportModel = false;
@@ -334,11 +314,14 @@ int main() {
 		// If a texture is not in use, the user can pick the diffuse colour.
 		if (!texExistence) change |= ImGui::ColorEdit3("Diffuse colour", glm::value_ptr(diffuseCol));
 
-		// The rest of our ImGui widgets.
-		// change |= ImGui::DragFloat3("Light's position", glm::value_ptr(lightPos));
-		// change |= ImGui::ColorEdit3("Light's colour", glm::value_ptr(lightCol));
-		// change |= ImGui::SliderFloat("Ambient strength", &ambientStrength, 0.0f, 1.f);
-		// change |= ImGui::Checkbox("Simple wireframe", &simpleWireframe);
+		// lighting control toggle
+		change |= ImGui::Checkbox("Enable Lighting Controls", &enableLightingControls);
+		if (enableLightingControls) {
+			change |= ImGui::DragFloat3("Light's position", glm::value_ptr(lightPos));
+			change |= ImGui::ColorEdit3("Light's colour", glm::value_ptr(lightCol));
+			change |= ImGui::SliderFloat("Ambient strength", &ambientStrength, 0.0f, 1.f);
+			// change |= ImGui::Checkbox("Simple wireframe", &simpleWireframe);
+		}
 
 		// A drop-down box for choosing the mode
 		if (ImGui::BeginCombo("Mode", selectedModeName.c_str()))
@@ -362,12 +345,31 @@ int main() {
 			change = true;
 		}
 
-		//this means we have a wireframe mode selected and want to regenerate it
+		//this means we have a wireframe mode selected
 		if (selectedModeIndex != 0) {
 
+			//show a slider for number of points in "pipes"
+				//how round do i want the "wires" in the wireframe
+			change |= ImGui::SliderInt("Roundness of wires", &wireRoundness, 3, wireRoundMax);
+
+			//paramaters for the smoothness of the curve of the wire
+			if (selectedModeIndex == 2) {
+				change |= ImGui::SliderFloat("Smoothness of wire curve", &wireIncrement, wireIncMin, wireIncMax);
+			}
+
+			//if the regenerate wireframe button is clicked
 			if (change |= ImGui::Button("Regenerate wireframe")) {
 
+				//TODO: replace with a function call to the regenerate function. might have to do it in the if(change) below tho idk
+					//bool was initially made so i could switch it off when done
 				regenerateWireframe = true;
+				
+				//1 is regular, 2 is natural
+				if(selectedModeIndex == 1) {
+					RandomizeWireframe(false);
+				}else if (selectedModeIndex == 2) {
+					RandomizeWireframe(true);
+				}
 			}
 		}
 		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
