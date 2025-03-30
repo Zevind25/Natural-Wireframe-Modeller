@@ -14,15 +14,31 @@
 	
 class ModelInfo {
 public:
-	ModelInfo(std::string fileName)
-		: fileName(fileName)
-	{
+
+	struct vertexInfo {
+		glm::vec3 coords;
+		glm::vec2 uv;
+		glm::vec3 normal;
+	};
+
+	
+
+
+	//make the half edge lists here
+		//dictionary of structs for the half edge list
+		//dictionary of vertexes with normals, texture coords, half edge
+		std::vector<vertexInfo> vertexListHE;
+
+	ModelInfo(std::string fileName) : fileName(fileName) {
 		// Uses our .obj loader (relying on the tinyobjloader library).
 		cpuGeom = GeomLoaderForOBJ::loadIntoCPUGeometry(fileName);
 		gpuGeom.bind();
 		gpuGeom.setVerts(cpuGeom.verts);
 		gpuGeom.setNormals(cpuGeom.normals);
 		gpuGeom.setUVs(cpuGeom.uvs);
+
+		//make the half edge shit here
+		convertCPUGeomToHalfEdge();
 	}
 
 	void bind() { gpuGeom.bind(); }
@@ -35,4 +51,9 @@ private:
 	std::string fileName;
 	CPU_Geometry cpuGeom;
 	GPU_Geometry gpuGeom;
+
+	void convertCPUGeomToHalfEdge() {
+
+
+	}
 };
