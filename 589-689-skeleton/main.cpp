@@ -323,7 +323,7 @@ int main() {
 			// change |= ImGui::Checkbox("Simple wireframe", &simpleWireframe);
 		}
 
-		// A drop-down box for choosing the mode
+		// A drop-down box for choosing the display mode
 		if (ImGui::BeginCombo("Mode", selectedModeName.c_str()))
 		{
 

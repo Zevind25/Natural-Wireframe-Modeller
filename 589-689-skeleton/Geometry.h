@@ -14,12 +14,22 @@
 
 #include <vector>
 
+#include "halfEdge.h"
+
 
 // List of vertices and texture coordinates using std::vector and glm::vec3
+//also has the half edge data struct
 struct CPU_Geometry {
 	std::vector<glm::vec3> verts;
 	std::vector<glm::vec2> uvs;
 	std::vector<glm::vec3> normals;
+
+	std::map<size_t, halfEdgeInfo> halfEdgeDict;
+	std::map<size_t, vertexInfo> vertexDict;
+	std::map<size_t, faceInfo> faceDict;
+
+	//cringe
+	std::map<size_t, edgeInfo> edgeDict;
 };
 
 

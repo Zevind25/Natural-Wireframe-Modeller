@@ -23,3 +23,18 @@ void GPU_Geometry::setUVs(const std::vector<glm::vec2>& uvs) {
 void GPU_Geometry::setNormals(const std::vector<glm::vec3>& norms) {
 	normalsBuffer.uploadData(sizeof(glm::vec3) * norms.size(), norms.data(), GL_STATIC_DRAW);
 }
+
+//unique id for vertices (using cantor pairing)
+int cantor(int a, int b) {
+
+    //ensures that if normals and or texture coords aren't used, this still works (if they aren't used the values would be -1)
+    a = std::max(a, 0);
+    b = std::max(b, 0);
+
+    return (a + b + 1) * (a + b) / 2 + b;
+}
+
+int createUniqueVertID(int a, int b, int c) {
+
+    return cantor(a, cantor(b, c));
+}

@@ -1,6 +1,7 @@
 #include "Geometry.h"
 #include <string>
 #include "GeomLoaderForOBJ.h"
+#include <iostream>
 
 //TODO:
 //need to edit the loader to make a half edge data struct while reading in the file
@@ -15,21 +16,8 @@
 class ModelInfo {
 public:
 
-	struct vertexInfo {
-		glm::vec3 coords;
-		glm::vec2 uv;
-		glm::vec3 normal;
-	};
-
-	
-
-
-	//make the half edge lists here
-		//dictionary of structs for the half edge list
-		//dictionary of vertexes with normals, texture coords, half edge
-		std::vector<vertexInfo> vertexListHE;
-
 	ModelInfo(std::string fileName) : fileName(fileName) {
+		
 		// Uses our .obj loader (relying on the tinyobjloader library).
 		cpuGeom = GeomLoaderForOBJ::loadIntoCPUGeometry(fileName);
 		gpuGeom.bind();
@@ -37,8 +25,37 @@ public:
 		gpuGeom.setNormals(cpuGeom.normals);
 		gpuGeom.setUVs(cpuGeom.uvs);
 
-		//make the half edge shit here
-		convertCPUGeomToHalfEdge();
+		// printf("EDGE START:\n");
+
+		// for (auto e : cpuGeom.edgeDict) {
+
+		// 	std::cout << "edge ID: " << e.first << std::endl;
+		// 	std::cout << "\the ID: " << e.second.initHEID << std::endl;
+		// 	std::cout << "\tv1 ID: " << e.second.v1ID << std::endl;
+		// 	std::cout << "\tv2 ID: " << e.second.v2ID << "\n" << std::endl;
+		// }
+
+		// printf("EDGE END:\n");
+
+		// printf("\n\n");
+
+		// printf("HALF EDGE START:\n");
+
+		// for (auto he : cpuGeom.halfEdgeDict) {
+
+		// 	size_t vertID = he.second.vertID;
+		// 	glm::vec3 heVert = cpuGeom.vertexDict[vertID].coords;
+
+		// 	std::cout << "half edge ID: " << he.first << std::endl;
+		// 	std::cout << "\tvertex ID: " << he.second.vertID << std::endl;
+		// 	std::cout << "\tvertex coords: " << heVert.x << ", " << heVert.y << ", " << heVert.z << std::endl;
+		// 	std::cout << "\tface num: " << he.second.faceID << std::endl;
+		// 	std::cout << "\tpair ID: " << he.second.pairHEID << std::endl;
+		// 	std::cout << "\tnext vert ID: " << cpuGeom.halfEdgeDict[he.second.nextHEID].vertID << "\n" << std::endl;
+
+		// }
+		
+		// printf("HALF EDGE END\n");
 	}
 
 	void bind() { gpuGeom.bind(); }
@@ -51,9 +68,4 @@ private:
 	std::string fileName;
 	CPU_Geometry cpuGeom;
 	GPU_Geometry gpuGeom;
-
-	void convertCPUGeomToHalfEdge() {
-
-
-	}
 };
