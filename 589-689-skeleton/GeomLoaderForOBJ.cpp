@@ -57,6 +57,8 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 				tinyobj::index_t idxNext;
 				int vertUniqueIDNext = 0;
 
+				geom.vertexDict[vertUniqueID].heID = halfEdgeUniqueID;
+
 				//using the first half edge to identify a face
 				if (v == 0) {
 

@@ -1,7 +1,9 @@
 #include "ModelInfo.h"
 
-void ConvertModelToWireframe(ModelInfo* model);
+ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model);
 
-void ConvertModelToNaturalWireframe(float wireIncrement);
+ModelInfo ConvertModelToNaturalWireframe(float wireIncrement, float wireThickness, ModelInfo* model);
 
-void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement);
+void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo* model);
+
+void ConvertWireframeToOBJ(ModelInfo* model);

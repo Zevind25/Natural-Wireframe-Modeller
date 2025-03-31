@@ -1,4 +1,5 @@
 #include "Wireframe.h"
+#include <glm/ext/scalar_constants.hpp>
 
 //TODO: have to worry about frenet frame twisting shit when calculating all point info for wires
 //implement the alg he taught in class
@@ -13,9 +14,125 @@
 
 //only need to make points at both vertexes as they are straight lines
 //can then connect them with quads or triangles, whichever i can figure out
-void ConvertModelToWireframe(ModelInfo* model) {
+ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model) {
 
+    //TODO: THIS DOES NOT DEAL WITH THE "FACES" OF THE WIRES
+        //SO THERE WILL BE HOLES CAUSE MY MATH DOESNT ACCOUNT FOR THE DEGREE OF THE VERTICES
+
+    ModelInfo wireframeModel = ModelInfo();
+
+    //go through all the edges in the edge dict
+    for (auto entry : model->cpuGeom.edgeDict) {
+
+        //vars to make code cleaner
+        edgeInfo* edge = &entry.second;
+        vertexInfo* v1 = &model->cpuGeom.vertexDict[edge->v1ID];
+        vertexInfo* v2 = &model->cpuGeom.vertexDict[edge->v2ID];
+
+        //get the edge vector
+            //from this we can find the direction that is "out" locally to draw the wire
+        glm::vec3 edgeVec = (v2->coords - v1->coords);
+
+        //find the "out" direction
+            //can just find any orthogonal vector to this and it will work
+                //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
+        glm::vec3 outDir = glm::normalize(glm::cross(edgeVec, v1->normal));
+        // glm::vec3 outDir = glm::vec3(glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1,0,0)) * glm::vec4(edgeVec, 1.0f));
+
+        //finding the other orthogonal vec to make the correct plane to plot the points
+        glm::vec3 right = glm::normalize(glm::cross(outDir, edgeVec));
+
+        //now i can place the points in the output model
+            //go forward in the "out" direction by the wireThickness/2
+            //place roundness # of points with even distribution
+        //need to make 6 points per rect
+            //2 triangles
+        for (int i = 0; i < roundness; i++) {
+
+            //creating vars here for easy to follow code
+                //these are the points for the two triangles that need to be made here to display
+            glm::vec3 pointV1;
+            glm::vec3 pointV2;
+            glm::vec3 trianglePoint1;
+
+            glm::vec3 secondPointV1;
+            glm::vec3 secondPointV2;
+
+            //first triangle
+
+            //TODO: make sense of this if it works
+            float angle = (i / float(roundness)) * glm::pi<float>()*2.0f;
+            glm::vec3 pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+
+            pointV1 = v1->coords + pointOffset * (wireThickness / 2.0f);
+            pointV2 = v2->coords + pointOffset * (wireThickness / 2.0f);
+        
+            //add the 2 edge adjacent point to the wireframe points list
+            wireframeModel.cpuGeom.verts.push_back(pointV1);
+            wireframeModel.cpuGeom.verts.push_back(pointV2);
+
+            //add the point to actually make triangles out of everything
+                //i + 1 point for v1. (unless i = roundness - 1, then i = 0'th point)
+            if (i == roundness - 1) {
+                trianglePoint1 = v1->coords + right * (wireThickness / 2.0f);
+
+                wireframeModel.cpuGeom.verts.push_back(trianglePoint1);
+            }else {
+
+                angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
+                pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+                trianglePoint1 = v1->coords + pointOffset * (wireThickness / 2.0f);
+
+                wireframeModel.cpuGeom.verts.push_back(trianglePoint1);
+            }
+
+            //second triangle (yes i know i couldve collapsed this into the earlier if, this makes it easier for me to follow)
+
+            //same boundary wrap around case as above
+            if (i == roundness - 1) {
+
+                //add the 2 edge adjacent point to the wireframe points list
+                secondPointV1 = v1->coords + right * (wireThickness / 2.0f);
+                secondPointV2 = v2->coords + right * (wireThickness / 2.0f);
+
+                wireframeModel.cpuGeom.verts.push_back(secondPointV1);
+                wireframeModel.cpuGeom.verts.push_back(secondPointV2);
+
+                //add the point to actually make triangles out of everything
+                wireframeModel.cpuGeom.verts.push_back(pointV2);
+
+            }else {
+
+                angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
+                pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+
+                //add the 2 edge adjacent point to the wireframe points list
+                secondPointV1 = v1->coords + pointOffset * (wireThickness / 2.0f);
+                secondPointV2 = v2->coords + pointOffset * (wireThickness / 2.0f);
+
+                wireframeModel.cpuGeom.verts.push_back(secondPointV1);
+                wireframeModel.cpuGeom.verts.push_back(secondPointV2);
+
+                //add the point to actually make triangles out of everything
+                wireframeModel.cpuGeom.verts.push_back(pointV2);
+            }
+
+
+            //FIXME: testing adding some random normals
+            wireframeModel.cpuGeom.normals.push_back(outDir);
+            wireframeModel.cpuGeom.normals.push_back(outDir);
+            wireframeModel.cpuGeom.normals.push_back(outDir);
+            wireframeModel.cpuGeom.normals.push_back(outDir);
+            wireframeModel.cpuGeom.normals.push_back(outDir);
+            wireframeModel.cpuGeom.normals.push_back(outDir);            
+        }
+
+    }
+
+    //prep the gpu geometry here
+    wireframeModel.prepGPUGeom();
     
+    return wireframeModel;
 }
 
 //will go through the half edge data struct and pick points that are along a chain of edges
@@ -28,25 +145,42 @@ void ConvertModelToWireframe(ModelInfo* model) {
     //i think it will be best to draw the points along the curve in "straight lines" rather than "circles"
         //im thinking about rendering geometry but i dont actually know what will be best
             //maybe draw it in quads???? cause i somehow need to define faces for the eventual export .obj
-void ConvertModelToNaturalWireframe(float wireIncrement) {
+ModelInfo ConvertModelToNaturalWireframe(float wireIncrement, float wireThickness, ModelInfo* model) {
 
+    ModelInfo wireframeModel;
 
+    //placeholder
+    wireframeModel.cpuGeom.halfEdgeDict[0].faceID = 0;
+
+    return wireframeModel;
 }
 
 
 //randomizes the wireframe model
-void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement) {
+void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo* model) {
 
     //TODO: very easy to add undo states to this. simply record the current wireframe in a list before regenerating
 
     if (isNaturalWireframe) {
 
-        //just call the function again and because of the randomness, it will auto make it new
-        ConvertModelToNaturalWireframe(wireIncrement);
+        //go through the half edge data struct and pick random edges to remove. go through edge list and add random half edges
+            //with extra spice, but this general idea
     }else {
 
         //this will store the original wireframe and simply go through random edges and delete their associated wires
             //will store the original bc every time its clicked, the regenerated will be overwritten
     }
+
+}
+
+//function to write the wireframe mesh into a .obj file
+void ConvertWireframeToOBJ(ModelInfo* model) {
+
+    //file io
+
+    //read the cpugeom and he to create the file
+
+    //save the file
+        //might return some value upon success or ask for some location to save at idk
 
 }

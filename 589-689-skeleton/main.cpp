@@ -184,9 +184,12 @@ int main() {
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
 	models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
-	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
+	models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
+	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
 	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
-	// models.emplace("Torus", ModelInfo("../models/torus.obj"));
+	models.emplace("Torus", ModelInfo("../models/torus.obj"));
+
+	ModelInfo wireframeModel;
 
 	//TODO: (if i want to later) for each loop going through all the files in the models folder and auto adding them to correct lists
 
@@ -208,8 +211,10 @@ int main() {
 	std::string selectedTexName = textures.begin()->first;
 	textures.at(selectedTexName).bind(); // Bind it.
 
+	//FIXME: my wireframe version won't support tex coords (probably) ->idk if i need to do anything here
 	// Say we're using textures (if the model supports them).
-	bool texExistence = models.at(selectedModelName).hasUVs();
+	// bool texExistence = models.at(selectedModelName).hasUVs();
+	bool texExistence = false;
 
 	// Some variables for shading that ImGui may alter.
 	bool enableLightingControls = false;
@@ -227,12 +232,12 @@ int main() {
 
 	int wireRoundness = 4;
 	int wireRoundMax = 10;
+	float wireThickness = 0.02f;
 	float wireIncrement = 0.1;
 	float wireIncMin = 0.01;
 	float wireIncMax = 1.0;
 	bool regenerateWireframe = false;
 	bool editPointMode = false;
-	bool exportModel = false;
 
 	// Set the initial, default values of the shading uniforms.
 	shader.use();
@@ -242,7 +247,6 @@ int main() {
 	// RENDER LOOP
 	while (!window.shouldClose()) {
 		glfwPollEvents();
-
 
 		// Three functions that must be called each new frame.
 		ImGui_ImplOpenGL3_NewFrame();
@@ -352,6 +356,17 @@ int main() {
 				//how round do i want the "wires" in the wireframe
 			change |= ImGui::SliderInt("Roundness of wires", &wireRoundness, 3, wireRoundMax);
 
+			//slider for wire thickness
+				//will probably cause errors if too thick so that wires overlap (with the 3d mesh)
+			if (change |= ImGui::SliderFloat("Thickness of wires", &wireThickness, 0.01f, 1.0f)) {
+				
+				//step size
+				float step = 0.005f;
+
+				//snap to nearest step
+				wireThickness = round(wireThickness / step) * step;
+			}
+
 			//paramaters for the smoothness of the curve of the wire
 			if (selectedModeIndex == 2) {
 				change |= ImGui::SliderFloat("Smoothness of wire curve", &wireIncrement, wireIncMin, wireIncMax);
@@ -366,17 +381,20 @@ int main() {
 				
 				//1 is regular, 2 is natural
 				if(selectedModeIndex == 1) {
-					RandomizeWireframe(false, wireIncrement);
+					RandomizeWireframe(false, wireIncrement, &models[selectedModelName]);
 				}else if (selectedModeIndex == 2) {
-					RandomizeWireframe(true, wireIncrement);
+					RandomizeWireframe(true, wireIncrement, &models[selectedModelName]);
 				}
 			}
 		}
+
 		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
 
+		//FIXME: THIS SEEMS TO BE GETTING CLICKED WHEN I TRY TO CHANGE WIREFRAME MODE?????
 		if (change |= ImGui::Button("Export OBJ")) {
 
-			exportModel = true;
+			// ConvertWireframeToOBJ(&models.at(selectedModelName));
+			printf("Model exported to obj\n");
 		}
 
 		// Framerate display, in case you need to debug performance.
@@ -392,15 +410,33 @@ int main() {
 		glPolygonMode(GL_FRONT_AND_BACK, (simpleWireframe ? GL_LINE : GL_FILL) );
 
 		shader.use();
-		if (change)
-		{
+		if (change) {
+
+			//the actual conversion to wireframe models
+			if (selectedModeIndex == 1) {
+
+				wireframeModel = ConvertModelToWireframe(wireRoundness, wireThickness, &models[selectedModelName]);
+				wireframeModel.bind();
+
+			}else if (selectedModeIndex == 2) {
+
+				wireframeModel = ConvertModelToNaturalWireframe(wireIncrement, wireThickness, &models[selectedModelName]);
+				wireframeModel.bind();
+			}
+
 			// If any of our shading values was updated, we need to update the
 			// respective GLSL uniforms.
 			cb->updateShadingUniforms(lightPos, lightCol, diffuseCol, ambientStrength, texExistence);
+
+			change = false;
 		}
 		cb->viewPipeline();
 
-		glDrawArrays(GL_TRIANGLES, 0, GLsizei(models.at(selectedModelName).numVerts()));
+		if (selectedModeIndex == 0) {
+			glDrawArrays(GL_TRIANGLES, 0, GLsizei(models.at(selectedModelName).numVerts()));
+		}else {
+			glDrawArrays(GL_TRIANGLES, 0, GLsizei(wireframeModel.numVerts()));
+		}
 
 		glDisable(GL_FRAMEBUFFER_SRGB); // disable sRGB for things like imgui
 
