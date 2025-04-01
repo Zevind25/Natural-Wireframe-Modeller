@@ -37,21 +37,13 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 		for (size_t face = 0; face < shape.mesh.num_face_vertices.size(); face++) {
 			size_t numFaceVerts = size_t(shape.mesh.num_face_vertices[face]);
 
-			// for (size_t v = 0; v < numFaceVerts; v++) {
-
-			// 	//FIXME: in theory this makes sense, but havent tested to make sure math works
-			// 		//have to do this here because i increase the heID in the other loop
-			// 			//could maybe fix this by doing funky math on v when referencing a specific he, but not rn
-			// 	geom.halfEdgeDict[halfEdgeUniqueID].nextHEID = halfEdgeUniqueID + (v+1)%numFaceVerts;
-			// }
-
 			// Loop over vertices in the face. Again, unless there's a bug with
 			// the obj loader library or something, this *should* be 3 verts.
 			for (size_t v = 0; v < numFaceVerts; v++) {
 
 				//unique vertex id
 				tinyobj::index_t idx = shape.mesh.indices[vertIndexOffset + v];
-				int vertUniqueID = createUniqueVertID(idx.vertex_index, idx.normal_index, idx.texcoord_index);
+				int vertUniqueID = idx.vertex_index;
 
 				//next vertex vars
 				tinyobj::index_t idxNext;
@@ -65,14 +57,14 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 					geom.faceDict[faceUniqueID].heID = halfEdgeUniqueID;
 				}
 
-				//doing the fixme math above in one loop instead of having dedicated loop
+				//if this is the last vertex in a face
 				if (v == numFaceVerts - 1) {
 
 					geom.halfEdgeDict[halfEdgeUniqueID].nextHEID = halfEdgeUniqueID - v;
 
 					//calculating the uniqueID of the connected to vertex (next one)
 					idxNext = shape.mesh.indices[vertIndexOffset];	// +v - v
-					vertUniqueIDNext = createUniqueVertID(idxNext.vertex_index, idxNext.normal_index, idxNext.texcoord_index);
+					vertUniqueIDNext = idxNext.vertex_index;
 					
 				}else {
 
@@ -80,7 +72,7 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 
 					//calculating the uniqueID of the connected to vertex (next one)
 					idxNext = shape.mesh.indices[vertIndexOffset + v + 1];
-					vertUniqueIDNext = createUniqueVertID(idxNext.vertex_index, idxNext.normal_index, idxNext.texcoord_index);
+					vertUniqueIDNext = idxNext.vertex_index;
 				}
 
 				//getting a unique edge ID
@@ -151,9 +143,16 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 					geom.vertexDict[vertUniqueID].textureCoords = glm::vec2(tx, ty);
 				}
 
-				vertUniqueID++;
 				halfEdgeUniqueID++;
 			}
+
+			//calculate the face normal
+			//cross product of two of the edges of a face
+			glm::vec3 sharedPoint = geom.verts[geom.verts.size() - 2];
+			glm::vec3 line1 = geom.verts[geom.verts.size() - 3] - sharedPoint;
+			glm::vec3 line2 = sharedPoint - geom.verts[geom.verts.size() - 1];
+
+			geom.faceDict[faceUniqueID].normal = glm::normalize(glm::cross(line1, line2));
 
 			faceUniqueID++;
 
@@ -168,5 +167,79 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 			// shape.mesh.material_ids[face]; // Materials are per-face. 
 		}
 	}
+
+
+	//calculates the edge normals so i can find correct orthogonal vec for drawing wires
+	for (auto& edge : geom.edgeDict) {
+
+		//face normals
+		glm::vec3 face1Normal = geom.faceDict[geom.halfEdgeDict[edge.second.initHEID].faceID].normal;
+		glm::vec3 face2Normal = geom.faceDict[geom.halfEdgeDict[geom.halfEdgeDict[edge.second.initHEID].pairHEID].faceID].normal;
+
+		//find its two faces
+			//get its half edge, and use half edge face normal and half edge pair face normal
+		edge.second.normal = glm::normalize((face1Normal + face2Normal) / float(2));
+	}
+
+	//face normals = cross two edges
+	//then have to add the face normal to the vertex normals (weighted)
+
+
+
+	//TODO: CLEAN UP, KEPT IN CASE NEEDED LATER
+	// //calculate all new vertex normals based on weighted average of face normals
+	// if (geom.normals.size() > 0) {
+	// 	for (auto vertexInfo : geom.vertexDict) {
+
+	// 		glm::vec3 weightedSumFaceNormals;
+	// 		int neighbourCount = 0;
+
+	// 		//for every neighbour (inner loop) -> do while from slides
+	// 			//i need angle between (dan dm's) vec from
+	// 				//vertexInfo.second.coords and geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].vertID].coords
+	// 				//and vec from
+	// 				//vertexInfo.second.coords and geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].nextHEID].vertID].coords
+	// 			//multiplied by the face normal
+	// 				//geom.faceDict[geom.halfEdgeDict[vertexInfo.second.heID].faceID].normal
+	// 			//neighbourCount++;
+
+	// 		halfEdgeInfo* e = &geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].pairHEID];
+	// 		halfEdgeInfo* e_not = e;
+
+	// 		glm::vec3 currentPointCoords;
+	// 		glm::vec3 otherPointCoords;
+
+	// 		glm::vec3 line1;
+	// 		glm::vec3 line2;
+
+	// 		do {
+
+	// 			//current point
+	// 			currentPointCoords = vertexInfo.second.coords;
+
+	// 			//next point to make the first line
+	// 			otherPointCoords = geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].vertID].coords;
+	// 			line1 = otherPointCoords - currentPointCoords;
+
+	// 			//next next point to make the second line
+	// 			otherPointCoords = geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].nextHEID].vertID].coords;
+	// 			line2 = otherPointCoords - currentPointCoords;
+
+	// 			//add to the weighted normals
+	// 			weightedSumFaceNormals += glm::acos(glm::dot(line1, line2) / (glm::length(line1) * glm::length(line2))) * geom.faceDict[geom.halfEdgeDict[vertexInfo.second.heID].faceID].normal;
+
+	// 			e = &geom.halfEdgeDict[geom.halfEdgeDict[e->nextHEID].pairHEID];
+
+	// 			neighbourCount++;
+
+	// 		}while (e != e_not);
+
+
+	// 		//tada! per vertex normal
+	// 		vertexInfo.second.normal = glm::normalize(weightedSumFaceNormals / float(neighbourCount));
+	// 	}
+
+	// }
+
 	return geom;
 }

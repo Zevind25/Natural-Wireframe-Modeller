@@ -183,10 +183,11 @@ int main() {
 	// We have to use .at() and .emplace() instead of "[]" notation.
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
+	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
 	models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
 	models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
 	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
-	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
+	models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
 	models.emplace("Torus", ModelInfo("../models/torus.obj"));
 
 	ModelInfo wireframeModel;
@@ -404,7 +405,7 @@ int main() {
 
 		glEnable(GL_LINE_SMOOTH);
 		glEnable(GL_FRAMEBUFFER_SRGB);
-		glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+		glClearColor(.5f, .5f, .5f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		glEnable(GL_DEPTH_TEST);
 		glPolygonMode(GL_FRONT_AND_BACK, (simpleWireframe ? GL_LINE : GL_FILL) );
@@ -415,6 +416,7 @@ int main() {
 			//the actual conversion to wireframe models
 			if (selectedModeIndex == 1) {
 
+				//TODO: check the normals right here
 				wireframeModel = ConvertModelToWireframe(wireRoundness, wireThickness, &models[selectedModelName]);
 				wireframeModel.bind();
 
@@ -422,6 +424,9 @@ int main() {
 
 				wireframeModel = ConvertModelToNaturalWireframe(wireIncrement, wireThickness, &models[selectedModelName]);
 				wireframeModel.bind();
+			}else {
+
+				models.at(selectedModelName).bind();
 			}
 
 			// If any of our shading values was updated, we need to update the

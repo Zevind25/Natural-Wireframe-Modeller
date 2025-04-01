@@ -20,6 +20,7 @@ struct vertexInfo {
 
 struct faceInfo {
     int heID;
+    glm::vec3 normal;
 };
 
 //i think this is super cringe, but cant think of another way to find pairs rn
@@ -27,6 +28,7 @@ struct edgeInfo {
     int initHEID;
     int v1ID;
     int v2ID;
+    glm::vec3 normal;
 };
 
 int cantor(int a, int b);

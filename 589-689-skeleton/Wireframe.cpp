@@ -36,8 +36,7 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
         //find the "out" direction
             //can just find any orthogonal vector to this and it will work
                 //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
-        glm::vec3 outDir = glm::normalize(glm::cross(edgeVec, v1->normal));
-        // glm::vec3 outDir = glm::vec3(glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1,0,0)) * glm::vec4(edgeVec, 1.0f));
+        glm::vec3 outDir = glm::normalize(glm::cross(edgeVec, entry.second.normal));
 
         //finding the other orthogonal vec to make the correct plane to plot the points
         glm::vec3 right = glm::normalize(glm::cross(outDir, edgeVec));
@@ -60,7 +59,8 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
 
             //first triangle
 
-            //TODO: make sense of this if it works
+            //calculating the point offset from the center
+                //to make the points appear at corect intervals and distances around the original vertex
             float angle = (i / float(roundness)) * glm::pi<float>()*2.0f;
             glm::vec3 pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
 
@@ -116,7 +116,6 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
                 //add the point to actually make triangles out of everything
                 wireframeModel.cpuGeom.verts.push_back(pointV2);
             }
-
 
             //FIXME: testing adding some random normals
             wireframeModel.cpuGeom.normals.push_back(outDir);
