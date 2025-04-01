@@ -374,7 +374,7 @@ int main() {
 			}
 
 			//if the regenerate wireframe button is clicked
-			if (change |= ImGui::Button("Regenerate wireframe")) {
+			if (ImGui::Button("Regenerate wireframe")) {
 
 				//TODO: replace with a function call to the regenerate function. might have to do it in the if(change) below tho idk
 					//bool was initially made so i could switch it off when done

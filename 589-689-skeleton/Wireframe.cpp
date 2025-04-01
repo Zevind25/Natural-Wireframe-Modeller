@@ -123,7 +123,7 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
             wireframeModel.cpuGeom.normals.push_back(outDir);
             wireframeModel.cpuGeom.normals.push_back(outDir);
             wireframeModel.cpuGeom.normals.push_back(outDir);
-            wireframeModel.cpuGeom.normals.push_back(outDir);            
+            wireframeModel.cpuGeom.normals.push_back(outDir);
         }
 
     }
