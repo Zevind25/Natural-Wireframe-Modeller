@@ -18,12 +18,16 @@ public:
 
 	CPU_Geometry cpuGeom;
 	GPU_Geometry gpuGeom;
+	std::string fileLocation;
 
 	ModelInfo() {
 		//do nothing
 	}
 
 	ModelInfo(std::string fileName) : fileName(fileName) {
+		//TODO: strip the actual name of the file, so its just the location
+			//remove everything past the last "/" -> windows only?
+		fileLocation = fileName;
 		
 		// Uses our .obj loader (relying on the tinyobjloader library).
 		cpuGeom = GeomLoaderForOBJ::loadIntoCPUGeometry(fileName);

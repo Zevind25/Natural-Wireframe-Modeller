@@ -176,6 +176,8 @@ int main() {
 
 	window.setupImGui(); // Make sure this call comes AFTER GLFW callbacks set.
 
+	//the location of the file (for exporting purposes)
+	std::string fileLocation;
 
 	// A "dictionary" that maps models' ImGui display names to their ModelInfo.
 	// Because ModelInfo has no default constructor
@@ -391,11 +393,13 @@ int main() {
 
 		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
 
-		//FIXME: THIS SEEMS TO BE GETTING CLICKED WHEN I TRY TO CHANGE WIREFRAME MODE?????
-		if (change |= ImGui::Button("Export OBJ")) {
 
-			// ConvertWireframeToOBJ(&models.at(selectedModelName));
-			printf("Model exported to obj\n");
+		if (selectedModeIndex != 0) {
+			if (change |= ImGui::Button("Export OBJ")) {
+
+				ConvertWireframeToOBJ(&wireframeModel, fileLocation);
+				printf("Model exported to obj\n");
+			}
 		}
 
 		// Framerate display, in case you need to debug performance.

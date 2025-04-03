@@ -6,4 +6,4 @@ ModelInfo ConvertModelToNaturalWireframe(float wireIncrement, float wireThicknes
 
 void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo* model);
 
-void ConvertWireframeToOBJ(ModelInfo* model);
+void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation);

@@ -173,13 +173,47 @@ void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo*
 }
 
 //function to write the wireframe mesh into a .obj file
-void ConvertWireframeToOBJ(ModelInfo* model) {
+void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation) {
+
+    std::string lineToWrite;
+    int vertIndex, textureIndex, normalIndex;
 
     //file io
 
     //read the cpugeom and he to create the file
+    //now technically, my output obj will be suboptimal because i dont enforce unique vertices, texture coords, and normals
+    
+    //s 1 -> isnt necessary so i skip it
 
-    //save the file
-        //might return some value upon success or ask for some location to save at idk
+    //go through te vertex list, and every add it to the file one face at a time
+        //TODO: need to offset the actual writing of the lines by math shit to do with i so it prints in the file in the correct order
+            //and if i cant do that, then have to do some form of buffer. this code, but instead of adding to file, add to array
+            //then go through array writing to file
+    for (int i = 0; i < model->cpuGeom.verts.size(); i+=3) {
+
+        auto& vert = model->cpuGeom.verts[i];
+
+        //add the vertex to the file
+        lineToWrite = "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
+        vert = model->cpuGeom.verts[i+1];
+        lineToWrite = "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
+        vert = model->cpuGeom.verts[i+2];
+        lineToWrite = "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
+
+        //texture coords (if applicable)
+        if (model->cpuGeom.uvs.size() > 0) {
+            auto& uv = model->cpuGeom.uvs[i];
+            lineToWrite = "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
+            uv = model->cpuGeom.uvs[i+1];
+            lineToWrite = "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
+            uv = model->cpuGeom.uvs[i+1];
+            lineToWrite = "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
+        }
+
+        lineToWrite = "f " + std::to_string(vertIndex) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(textureIndex) : "") + "/" + std::to_string(normalIndex) + " ";
+        lineToWrite += std::to_string(vertIndex) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(textureIndex) : "") + "/" + std::to_string(normalIndex) + " ";
+        lineToWrite += std::to_string(vertIndex) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(textureIndex) : "") + "/" + std::to_string(normalIndex) + "\n";
+
+    }
 
 }
