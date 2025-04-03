@@ -191,6 +191,7 @@ int main() {
 	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
 	models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
 	models.emplace("Torus", ModelInfo("../models/torus.obj"));
+	models.emplace("Exported", ModelInfo("../models/testExport.obj"));
 
 	ModelInfo wireframeModel;
 
@@ -398,7 +399,6 @@ int main() {
 			if (change |= ImGui::Button("Export OBJ")) {
 
 				ConvertWireframeToOBJ(&wireframeModel, fileLocation);
-				printf("Model exported to obj\n");
 			}
 		}
 

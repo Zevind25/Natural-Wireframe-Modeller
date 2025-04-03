@@ -1,5 +1,7 @@
 #include "Wireframe.h"
 #include <glm/ext/scalar_constants.hpp>
+#include <fstream>
+#include <filesystem>
 
 //TODO: have to worry about frenet frame twisting shit when calculating all point info for wires
 //implement the alg he taught in class
@@ -176,9 +178,16 @@ void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo*
 void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation) {
 
     std::string lineToWrite;
-    int vertIndex, textureIndex, normalIndex;
+    std::string uvs;
+    std::string normals;
+    std::string faces;
 
     //file io
+    std::fstream file;
+    // file.open(fileLocation + "/wireframe.obj");
+    file.open("..\\models\\testExport.obj", std::ios::out);
+
+    file << "o testExport\n";
 
     //read the cpugeom and he to create the file
     //now technically, my output obj will be suboptimal because i dont enforce unique vertices, texture coords, and normals
@@ -186,9 +195,7 @@ void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation) {
     //s 1 -> isnt necessary so i skip it
 
     //go through te vertex list, and every add it to the file one face at a time
-        //TODO: need to offset the actual writing of the lines by math shit to do with i so it prints in the file in the correct order
-            //and if i cant do that, then have to do some form of buffer. this code, but instead of adding to file, add to array
-            //then go through array writing to file
+        //TODO: deal with duplicate vertices to optimize file (important for when reading back in that file)
     for (int i = 0; i < model->cpuGeom.verts.size(); i+=3) {
 
         auto& vert = model->cpuGeom.verts[i];
@@ -196,24 +203,44 @@ void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation) {
         //add the vertex to the file
         lineToWrite = "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
         vert = model->cpuGeom.verts[i+1];
-        lineToWrite = "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
+        lineToWrite += "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
         vert = model->cpuGeom.verts[i+2];
-        lineToWrite = "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
+        lineToWrite += "v " + std::to_string(vert.x) + " " + std::to_string(vert.y) + " " + std::to_string(vert.z) + "\n";
+
+        //writing the vertices to the file
+        file.write(lineToWrite.c_str(), lineToWrite.size());
 
         //texture coords (if applicable)
         if (model->cpuGeom.uvs.size() > 0) {
             auto& uv = model->cpuGeom.uvs[i];
-            lineToWrite = "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
+            uvs += "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
             uv = model->cpuGeom.uvs[i+1];
-            lineToWrite = "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
+            uvs += "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
             uv = model->cpuGeom.uvs[i+1];
-            lineToWrite = "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
+            uvs += "vt " + std::to_string(uv.x) + " " + std::to_string(uv.y) + "\n";
         }
 
-        lineToWrite = "f " + std::to_string(vertIndex) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(textureIndex) : "") + "/" + std::to_string(normalIndex) + " ";
-        lineToWrite += std::to_string(vertIndex) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(textureIndex) : "") + "/" + std::to_string(normalIndex) + " ";
-        lineToWrite += std::to_string(vertIndex) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(textureIndex) : "") + "/" + std::to_string(normalIndex) + "\n";
+        //normals
+        auto& normal = model->cpuGeom.normals[i];
+        normals += "vn " + std::to_string(normal.x) + " " + std::to_string(normal.y) + " " + std::to_string(normal.z) + "\n";
+        normal = model->cpuGeom.normals[i+1];
+        normals += "vn " + std::to_string(normal.x) + " " + std::to_string(normal.y) + " " + std::to_string(normal.z) + "\n";
+        normal = model->cpuGeom.normals[i+2];
+        normals += "vn " + std::to_string(normal.x) + " " + std::to_string(normal.y) + " " + std::to_string(normal.z) + "\n";
 
+        //faces
+        faces += "f " + std::to_string(i+1) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(i+1) : "") + "/" + std::to_string(i+1) + " ";
+        faces += std::to_string(i+2) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(i+2) : "") + "/" + std::to_string(i+2) + " ";
+        faces += std::to_string(i+3) + "/" + (model->cpuGeom.uvs.size() > 0 ? std::to_string(i+3) : "") + "/" + std::to_string(i+3) + "\n";
     }
+
+    file.write(uvs.c_str(), uvs.size());
+    file.write(normals.c_str(), normals.size());
+    file << "s 1\n";
+    file.write(faces.c_str(), faces.size());
+
+    file.close();
+
+    printf("Model exported to obj\n");
 
 }
