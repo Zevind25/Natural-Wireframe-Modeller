@@ -2,6 +2,8 @@
 
 ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model);
 
+void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, glm::vec3 endVert);
+
 ModelInfo ConvertModelToNaturalWireframe(float wireIncrement, float wireThickness, ModelInfo* model);
 
 void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo* model);

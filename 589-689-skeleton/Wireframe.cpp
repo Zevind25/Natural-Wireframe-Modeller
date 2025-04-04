@@ -43,90 +43,7 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
         //finding the other orthogonal vec to make the correct plane to plot the points
         glm::vec3 right = glm::normalize(glm::cross(outDir, edgeVec));
 
-        //now i can place the points in the output model
-            //go forward in the "out" direction by the wireThickness/2
-            //place roundness # of points with even distribution
-        //need to make 6 points per rect
-            //2 triangles
-        for (int i = 0; i < roundness; i++) {
-
-            //creating vars here for easy to follow code
-                //these are the points for the two triangles that need to be made here to display
-            glm::vec3 pointV1;
-            glm::vec3 pointV2;
-            glm::vec3 trianglePoint1;
-
-            glm::vec3 secondPointV1;
-            glm::vec3 secondPointV2;
-
-            //first triangle
-
-            //calculating the point offset from the center
-                //to make the points appear at corect intervals and distances around the original vertex
-            float angle = (i / float(roundness)) * glm::pi<float>()*2.0f;
-            glm::vec3 pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
-
-            pointV1 = v1->coords + pointOffset * (wireThickness / 2.0f);
-            pointV2 = v2->coords + pointOffset * (wireThickness / 2.0f);
-        
-            //add the 2 edge adjacent point to the wireframe points list
-            wireframeModel.cpuGeom.verts.push_back(pointV1);
-            wireframeModel.cpuGeom.verts.push_back(pointV2);
-
-            //add the point to actually make triangles out of everything
-                //i + 1 point for v1. (unless i = roundness - 1, then i = 0'th point)
-            if (i == roundness - 1) {
-                trianglePoint1 = v1->coords + right * (wireThickness / 2.0f);
-
-                wireframeModel.cpuGeom.verts.push_back(trianglePoint1);
-            }else {
-
-                angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
-                pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
-                trianglePoint1 = v1->coords + pointOffset * (wireThickness / 2.0f);
-
-                wireframeModel.cpuGeom.verts.push_back(trianglePoint1);
-            }
-
-            //second triangle (yes i know i couldve collapsed this into the earlier if, this makes it easier for me to follow)
-
-            //same boundary wrap around case as above
-            if (i == roundness - 1) {
-
-                //add the 2 edge adjacent point to the wireframe points list
-                secondPointV1 = v1->coords + right * (wireThickness / 2.0f);
-                secondPointV2 = v2->coords + right * (wireThickness / 2.0f);
-
-                wireframeModel.cpuGeom.verts.push_back(secondPointV1);
-                wireframeModel.cpuGeom.verts.push_back(secondPointV2);
-
-                //add the point to actually make triangles out of everything
-                wireframeModel.cpuGeom.verts.push_back(pointV2);
-
-            }else {
-
-                angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
-                pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
-
-                //add the 2 edge adjacent point to the wireframe points list
-                secondPointV1 = v1->coords + pointOffset * (wireThickness / 2.0f);
-                secondPointV2 = v2->coords + pointOffset * (wireThickness / 2.0f);
-
-                wireframeModel.cpuGeom.verts.push_back(secondPointV1);
-                wireframeModel.cpuGeom.verts.push_back(secondPointV2);
-
-                //add the point to actually make triangles out of everything
-                wireframeModel.cpuGeom.verts.push_back(pointV2);
-            }
-
-            //FIXME: testing adding some random normals
-            wireframeModel.cpuGeom.normals.push_back(outDir);
-            wireframeModel.cpuGeom.normals.push_back(outDir);
-            wireframeModel.cpuGeom.normals.push_back(outDir);
-            wireframeModel.cpuGeom.normals.push_back(outDir);
-            wireframeModel.cpuGeom.normals.push_back(outDir);
-            wireframeModel.cpuGeom.normals.push_back(outDir);
-        }
+        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1->coords, v2->coords);
 
     }
 
@@ -134,6 +51,96 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
     wireframeModel.prepGPUGeom();
     
     return wireframeModel;
+}
+
+//function to calculate and add the wire portion given the section of a curve
+void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, glm::vec3 endVert) {
+
+    //now i can place the points in the output model
+        //go forward in the "out" direction by the wireThickness/2
+    //place roundness # of points with even distribution
+        //need to make 6 points per rect
+    //2 triangles
+    for (int i = 0; i < roundness; i++) {
+
+        //creating vars here for easy to follow code
+            //these are the points for the two triangles that need to be made here to display
+        glm::vec3 pointV1;
+        glm::vec3 pointV2;
+        glm::vec3 trianglePoint1;
+
+        glm::vec3 secondPointV1;
+        glm::vec3 secondPointV2;
+
+        //first triangle
+
+        //calculating the point offset from the center
+            //to make the points appear at corect intervals and distances around the original vertex
+        float angle = (i / float(roundness)) * glm::pi<float>()*2.0f;
+        glm::vec3 pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+
+        pointV1 = startVert + pointOffset * (wireThickness / 2.0f);
+        pointV2 = endVert + pointOffset * (wireThickness / 2.0f);
+    
+        //add the 2 edge adjacent point to the wireframe points list
+        wireframeModel->cpuGeom.verts.push_back(pointV1);
+        wireframeModel->cpuGeom.verts.push_back(pointV2);
+
+        //add the point to actually make triangles out of everything
+            //i + 1 point for v1. (unless i = roundness - 1, then i = 0'th point)
+        if (i == roundness - 1) {
+            trianglePoint1 = startVert + right * (wireThickness / 2.0f);
+
+            wireframeModel->cpuGeom.verts.push_back(trianglePoint1);
+        }else {
+
+            angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
+            pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+            trianglePoint1 = startVert + pointOffset * (wireThickness / 2.0f);
+
+            wireframeModel->cpuGeom.verts.push_back(trianglePoint1);
+        }
+
+        //second triangle (yes i know i couldve collapsed this into the earlier if, this makes it easier for me to follow)
+
+        //same boundary wrap around case as above
+        if (i == roundness - 1) {
+
+            //add the 2 edge adjacent point to the wireframe points list
+            secondPointV1 = startVert + right * (wireThickness / 2.0f);
+            secondPointV2 = endVert + right * (wireThickness / 2.0f);
+
+            wireframeModel->cpuGeom.verts.push_back(secondPointV1);
+            wireframeModel->cpuGeom.verts.push_back(secondPointV2);
+
+            //add the point to actually make triangles out of everything
+            wireframeModel->cpuGeom.verts.push_back(pointV2);
+
+        }else {
+
+            angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
+            pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+
+            //add the 2 edge adjacent point to the wireframe points list
+            secondPointV1 = startVert + pointOffset * (wireThickness / 2.0f);
+            secondPointV2 = endVert + pointOffset * (wireThickness / 2.0f);
+
+            wireframeModel->cpuGeom.verts.push_back(secondPointV1);
+            wireframeModel->cpuGeom.verts.push_back(secondPointV2);
+
+            //add the point to actually make triangles out of everything
+            wireframeModel->cpuGeom.verts.push_back(pointV2);
+        }
+
+        //FIXME: testing adding some random normals
+            //make this calc new vertex normals -> or face normals if i don't care enough
+        wireframeModel->cpuGeom.normals.push_back(outDir);
+        wireframeModel->cpuGeom.normals.push_back(outDir);
+        wireframeModel->cpuGeom.normals.push_back(outDir);
+        wireframeModel->cpuGeom.normals.push_back(outDir);
+        wireframeModel->cpuGeom.normals.push_back(outDir);
+        wireframeModel->cpuGeom.normals.push_back(outDir);
+    }
 }
 
 //will go through the half edge data struct and pick points that are along a chain of edges
