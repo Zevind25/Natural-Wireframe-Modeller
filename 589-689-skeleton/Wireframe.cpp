@@ -9,104 +9,6 @@
 //add global wire thickness param
     //eventually add per wire thickness param
 
-//will go through the half edge data struct and use all edges to make wires
-//the geometry will be a little cooked in the intersections i think
-    //not sure how to fix it off the top rn tho
-    //do edge detection with the edges created by the wires and place all new point such that they dont overlap, but intersect
-        //could also do some funky shit with making all corners of wires connect
-
-//only need to make points at both vertexes as they are straight lines
-//can then connect them with quads or triangles, whichever i can figure out
-ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model) {
-
-    //TODO: THIS DOES NOT DEAL WITH THE "FACES" OF THE WIRES
-        //SO THERE WILL BE HOLES CAUSE MY MATH DOESNT ACCOUNT FOR THE DEGREE OF THE VERTICES
-
-    ModelInfo wireframeModel = ModelInfo();
-
-    //go through all the edges in the edge dict
-    for (auto entry : model->cpuGeom.edgeDict) {
-
-        //vars to make code cleaner
-        edgeInfo* edge = &entry.second;
-        vertexInfo* v1 = &model->cpuGeom.vertexDict[edge->v1ID];
-        vertexInfo* v2 = &model->cpuGeom.vertexDict[edge->v2ID];
-
-        //get the edge vector
-            //from this we can find the direction that is "out" locally to draw the wire
-        glm::vec3 edgeVec = (v2->coords - v1->coords);
-
-        //find the "out" direction
-            //can just find any orthogonal vector to this and it will work
-                //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
-        glm::vec3 outDir = glm::normalize(glm::cross(edgeVec, entry.second.normal));
-
-        //finding the other orthogonal vec to make the correct plane to plot the points
-        glm::vec3 right = glm::normalize(glm::cross(outDir, edgeVec));
-
-        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1->coords, v2->coords);
-
-    }
-
-    // //half edge traverse version:
-        // //this is being really cringe. i am also not sure its better
-    // std::unordered_set<halfEdgeInfo*> visitedHalfEdges;
-
-    // //half edge traverse
-    // halfEdgeInfo* e = &model->cpuGeom.halfEdgeDict[0];
-    // halfEdgeInfo* e_not = e;
-
-    // //clean code vars
-    // glm::vec3 v1;
-    // glm::vec3 v2;
-    // glm::vec3 edgeVec;
-    // glm::vec3 outDir;
-    // glm::vec3 right;
-
-    // do {
-
-    //     //if we have already been to this edge
-    //     if (visitedHalfEdges.find(e) != visitedHalfEdges.end()) {
-
-    //         //no need to add this one to the visited set because we will never see it again
-    //         //go to the next half edge
-    //         e = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[e->pairHEID].nextHEID];
-    //         continue;
-    //     }
-
-    //     //do stuff
-    //     v1 = model->cpuGeom.vertexDict[e->vertID].coords;
-    //     v2 = model->cpuGeom.vertexDict[model->cpuGeom.halfEdgeDict[e->nextHEID].vertID].coords;
-
-    //     //get the edge vector
-    //         //from this we can find the direction that is "out" locally to draw the wire
-    //     edgeVec = (v2 - v1);
-
-    //     //find the "out" direction
-    //         //can just find any orthogonal vector to this and it will work
-    //             //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
-    //     outDir = glm::normalize(glm::cross(edgeVec, *e->normal));
-
-    //     //finding the other orthogonal vec to make the correct plane to plot the points
-    //     right = glm::normalize(glm::cross(outDir, edgeVec));
-
-    //     CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1, v2);
-
-    //     //adding the pair of the visited half edge to the unordered set
-    //     visitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[e->pairHEID]);
-
-    //     //go to the next half edge
-    //     e = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[e->pairHEID].nextHEID];
-
-    // }while (e != e_not);
-
-
-    //prep the gpu geometry here
-    wireframeModel.prepGPUGeom();
-    
-    return wireframeModel;
-}
-
 //function to calculate and add the wire portion given the section of a curve
 void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, glm::vec3 endVert) {
 
@@ -197,6 +99,101 @@ void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeM
     }
 }
 
+
+//will go through the half edge data struct and use all edges to make wires
+//the geometry will be a little cooked in the intersections i think
+    //not sure how to fix it off the top rn tho
+    //do edge detection with the edges created by the wires and place all new point such that they dont overlap, but intersect
+        //could also do some funky shit with making all corners of wires connect
+
+//only need to make points at both vertexes as they are straight lines
+//can then connect them with quads or triangles, whichever i can figure out
+ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model) {
+
+    //TODO: THIS DOES NOT DEAL WITH THE "FACES" OF THE WIRES
+        //SO THERE WILL BE HOLES CAUSE MY MATH DOESNT ACCOUNT FOR THE DEGREE OF THE VERTICES
+
+    ModelInfo wireframeModel = ModelInfo();
+
+    // //go through all the edges in the edge dict
+    // for (auto entry : model->cpuGeom.edgeDict) {
+
+    //     //vars to make code cleaner
+    //     edgeInfo* edge = &entry.second;
+    //     vertexInfo* v1 = &model->cpuGeom.vertexDict[edge->v1ID];
+    //     vertexInfo* v2 = &model->cpuGeom.vertexDict[edge->v2ID];
+
+    //     //get the edge vector
+    //         //from this we can find the direction that is "out" locally to draw the wire
+    //     glm::vec3 edgeVec = (v2->coords - v1->coords);
+
+    //     //find the "out" direction
+    //         //can just find any orthogonal vector to this and it will work
+    //             //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
+    //     glm::vec3 outDir = glm::normalize(glm::cross(edgeVec, entry.second.normal));
+
+    //     //finding the other orthogonal vec to make the correct plane to plot the points
+    //     glm::vec3 right = glm::normalize(glm::cross(outDir, edgeVec));
+
+    //     CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1->coords, v2->coords);
+
+    // }
+
+    //half edge traverse version:
+        //this is being really cringe. i am also not sure its better
+    std::unordered_set<halfEdgeInfo*> visitedHalfEdges;
+
+    //half edge traverse
+    halfEdgeInfo* he;
+
+    //clean code vars
+    glm::vec3 v1;
+    glm::vec3 v2;
+    glm::vec3 edgeVec;
+    glm::vec3 outDir;
+    glm::vec3 right;
+
+    //for each half edge
+    for (auto elem : model->cpuGeom.halfEdgeDict) {
+
+        //getting the actual half edge
+        he = &model->cpuGeom.halfEdgeDict[elem.first];
+
+        //if we have already been to this EDGE
+        if (visitedHalfEdges.find(he) != visitedHalfEdges.end()) {
+
+            continue;
+        }
+
+        //get the two edge vertex coordinates
+        v1 = model->cpuGeom.vertexDict[he->vertID].coords;
+        v2 = model->cpuGeom.vertexDict[model->cpuGeom.halfEdgeDict[he->nextHEID].vertID].coords;
+
+        //get the edge vector
+            //from this we can find the direction that is "out" locally to draw the wire
+        edgeVec = v2 - v1;
+
+        //find the "out" direction
+            //can just find any orthogonal vector to this and it will work
+                //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
+        outDir = glm::normalize(glm::cross(edgeVec, he->normal));
+
+        //finding the other orthogonal vec to make the correct plane to plot the points
+        right = glm::normalize(glm::cross(outDir, edgeVec));
+
+        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1, v2);
+
+        //adding the pair of the visited half edge to the unordered set
+            //can only add the pair, because we will never get back to this specific he
+        visitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[he->pairHEID]);
+    }
+
+    //prep the gpu geometry here
+    wireframeModel.prepGPUGeom();
+    
+    return wireframeModel;
+}
+
 //will go through the half edge data struct and pick points that are along a chain of edges
 //with a random number of points (within a range) for each curve to make wireframe
     //between some parameters either i choose, or expose to the user
@@ -207,13 +204,75 @@ void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeM
     //i think it will be best to draw the points along the curve in "straight lines" rather than "circles"
         //im thinking about rendering geometry but i dont actually know what will be best
             //maybe draw it in quads???? cause i somehow need to define faces for the eventual export .obj
-ModelInfo ConvertModelToNaturalWireframe(float wireIncrement, float wireThickness, ModelInfo* model) {
+ModelInfo ConvertModelToNaturalWireframe(int roundness, float wireIncrement, float wireThickness, ModelInfo* model) {
 
-    ModelInfo wireframeModel;
+    ModelInfo wireframeModel = ModelInfo();
 
-    //placeholder
-    wireframeModel.cpuGeom.halfEdgeDict[0].faceID = 0;
+    //bspline related vars
+    int maxSplineLength = 4;
+    int k = 3;
+    int m = 1 + std::rand() % maxSplineLength;
 
+    //vars to make code cleaner
+    edgeInfo* edge;
+    glm::vec3 v1, v2, edgeVec, outDir, right;
+
+    //TODO:
+    //need to go through the edge list
+        //find a random spline length
+        //find the spline
+            //will probably have to swap to a different kind of loop (half edge traverse?)
+                //because i have to make sure i dont use the same edge multiple times
+                //could dupe the edge dict and remove elements
+        //create the control point vector
+        //go through the control point vector drawing triangles
+        //figure out connections at the end of each spline
+
+    //half edge traverse version:
+    //this is being really cringe. i am also not sure its better
+    std::unordered_set<halfEdgeInfo*> visitedHalfEdges;
+
+    //half edge traverse
+    halfEdgeInfo* he;
+
+    //for each half edge
+    for (auto elem : model->cpuGeom.halfEdgeDict) {
+
+        //getting the actual half edge
+        he = &model->cpuGeom.halfEdgeDict[elem.first];
+
+        //if we have already been to this EDGE
+        if (visitedHalfEdges.find(he) != visitedHalfEdges.end()) {
+
+            continue;
+        }
+
+        //get the two edge vertex coordinates
+        v1 = model->cpuGeom.vertexDict[he->vertID].coords;
+        v2 = model->cpuGeom.vertexDict[model->cpuGeom.halfEdgeDict[he->nextHEID].vertID].coords;
+
+        //get the edge vector
+            //from this we can find the direction that is "out" locally to draw the wire
+        edgeVec = v2 - v1;
+
+        //find the "out" direction
+            //can just find any orthogonal vector to this and it will work
+                //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
+        outDir = glm::normalize(glm::cross(edgeVec, he->normal));
+
+        //finding the other orthogonal vec to make the correct plane to plot the points
+        right = glm::normalize(glm::cross(outDir, edgeVec));
+
+        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1, v2);
+
+        //adding the pair of the visited half edge to the unordered set
+            //can only add the pair, because we will never get back to this specific he
+        visitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[he->pairHEID]);
+    }
+
+    //prep the gpu geometry here
+    wireframeModel.prepGPUGeom();
+    
     return wireframeModel;
 }
 

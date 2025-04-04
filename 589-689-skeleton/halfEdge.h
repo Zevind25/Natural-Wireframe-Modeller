@@ -9,6 +9,9 @@ struct halfEdgeInfo {
     int faceID;
     int nextHEID;
     int pairHEID = -1;
+
+    //instead of having edge normals
+    glm::vec3 normal;
 };
 
 struct vertexInfo {

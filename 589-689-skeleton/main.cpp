@@ -185,13 +185,13 @@ int main() {
 	// We have to use .at() and .emplace() instead of "[]" notation.
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
+	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
 	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
-	models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
-	models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
-	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
-	models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
-	models.emplace("Torus", ModelInfo("../models/torus.obj"));
-	models.emplace("Exported", ModelInfo("../models/testExport.obj"));
+	// models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
+	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
+	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
+	// models.emplace("Torus", ModelInfo("../models/torus.obj"));
+	// models.emplace("Exported", ModelInfo("../models/testExport.obj"));
 
 	ModelInfo wireframeModel;
 
@@ -426,7 +426,7 @@ int main() {
 
 			}else if (selectedModeIndex == 2) {
 
-				wireframeModel = ConvertModelToNaturalWireframe(wireIncrement, wireThickness, &models[selectedModelName]);
+				wireframeModel = ConvertModelToNaturalWireframe(wireRoundness, wireIncrement, wireThickness, &models[selectedModelName]);
 				wireframeModel.bind();
 			}else {
 

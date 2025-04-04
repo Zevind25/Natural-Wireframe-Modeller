@@ -176,9 +176,14 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 		glm::vec3 face1Normal = geom.faceDict[geom.halfEdgeDict[edge.second.initHEID].faceID].normal;
 		glm::vec3 face2Normal = geom.faceDict[geom.halfEdgeDict[geom.halfEdgeDict[edge.second.initHEID].pairHEID].faceID].normal;
 
-		//find its two faces
-			//get its half edge, and use half edge face normal and half edge pair face normal
-		edge.second.normal = glm::normalize((face1Normal + face2Normal) / float(2));
+		glm::vec3 normal = glm::normalize((face1Normal + face2Normal) / float(2));
+
+		//edge normal (might become obsolete)
+		edge.second.normal = normal;
+
+		//half edge normals
+		geom.halfEdgeDict[edge.second.initHEID].normal = normal;
+		geom.halfEdgeDict[geom.halfEdgeDict[edge.second.initHEID].pairHEID].normal = normal;
 	}
 	
 
