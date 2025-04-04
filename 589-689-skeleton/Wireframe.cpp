@@ -2,6 +2,7 @@
 #include <glm/ext/scalar_constants.hpp>
 #include <fstream>
 #include <filesystem>
+#include <unordered_set>
 
 //TODO: have to worry about frenet frame twisting shit when calculating all point info for wires
 //implement the alg he taught in class
@@ -46,6 +47,59 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
         CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1->coords, v2->coords);
 
     }
+
+    // //half edge traverse version:
+        // //this is being really cringe. i am also not sure its better
+    // std::unordered_set<halfEdgeInfo*> visitedHalfEdges;
+
+    // //half edge traverse
+    // halfEdgeInfo* e = &model->cpuGeom.halfEdgeDict[0];
+    // halfEdgeInfo* e_not = e;
+
+    // //clean code vars
+    // glm::vec3 v1;
+    // glm::vec3 v2;
+    // glm::vec3 edgeVec;
+    // glm::vec3 outDir;
+    // glm::vec3 right;
+
+    // do {
+
+    //     //if we have already been to this edge
+    //     if (visitedHalfEdges.find(e) != visitedHalfEdges.end()) {
+
+    //         //no need to add this one to the visited set because we will never see it again
+    //         //go to the next half edge
+    //         e = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[e->pairHEID].nextHEID];
+    //         continue;
+    //     }
+
+    //     //do stuff
+    //     v1 = model->cpuGeom.vertexDict[e->vertID].coords;
+    //     v2 = model->cpuGeom.vertexDict[model->cpuGeom.halfEdgeDict[e->nextHEID].vertID].coords;
+
+    //     //get the edge vector
+    //         //from this we can find the direction that is "out" locally to draw the wire
+    //     edgeVec = (v2 - v1);
+
+    //     //find the "out" direction
+    //         //can just find any orthogonal vector to this and it will work
+    //             //if i want to make the wires flow smoothly, need RMF to deal with connected edges i think
+    //     outDir = glm::normalize(glm::cross(edgeVec, *e->normal));
+
+    //     //finding the other orthogonal vec to make the correct plane to plot the points
+    //     right = glm::normalize(glm::cross(outDir, edgeVec));
+
+    //     CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, right, v1, v2);
+
+    //     //adding the pair of the visited half edge to the unordered set
+    //     visitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[e->pairHEID]);
+
+    //     //go to the next half edge
+    //     e = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[e->pairHEID].nextHEID];
+
+    // }while (e != e_not);
+
 
     //prep the gpu geometry here
     wireframeModel.prepGPUGeom();

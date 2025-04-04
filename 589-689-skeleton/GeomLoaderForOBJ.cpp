@@ -180,6 +180,7 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 			//get its half edge, and use half edge face normal and half edge pair face normal
 		edge.second.normal = glm::normalize((face1Normal + face2Normal) / float(2));
 	}
+	
 
 	//face normals = cross two edges
 	//then have to add the face normal to the vertex normals (weighted)
@@ -228,7 +229,7 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 	// 			//add to the weighted normals
 	// 			weightedSumFaceNormals += glm::acos(glm::dot(line1, line2) / (glm::length(line1) * glm::length(line2))) * geom.faceDict[geom.halfEdgeDict[vertexInfo.second.heID].faceID].normal;
 
-	// 			e = &geom.halfEdgeDict[geom.halfEdgeDict[e->nextHEID].pairHEID];
+	// 			e = &geom.halfEdgeDict[geom.halfEdgeDict[e->pairHEID].nextHEID];
 
 	// 			neighbourCount++;
 
