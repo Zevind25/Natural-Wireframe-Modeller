@@ -1,10 +1,16 @@
 #include "ModelInfo.h"
 
-ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model);
-
 void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, glm::vec3 endVert);
 
+int CalcDelta(float u, int k, int controlPointSize, std::vector<int>* knots);
+
+void GenerateBSpline(float wireIncrement, int order, int m, std::vector<glm::vec3>* controlPoints, std::vector<glm::vec3>& curvePoints);
+
+
+ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo* model);
+
 ModelInfo ConvertModelToNaturalWireframe(int roundness, float wireIncrement, float wireThickness, ModelInfo* model);
+
 
 void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo* model);
 

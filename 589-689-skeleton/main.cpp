@@ -234,12 +234,12 @@ int main() {
 	int selectedModeIndex = 0;
 	std::string selectedModeName = mode.at(selectedModeIndex);
 
-	int wireRoundness = 4;
+	int wireRoundness = 3;
 	int wireRoundMax = 10;
-	float wireThickness = 0.02f;
-	float wireIncrement = 0.1;
-	float wireIncMin = 0.01;
-	float wireIncMax = 1.0;
+	float wireThickness = 0.3;//0.01;
+	float bSplineStepSize = 0.3;//0.01; //0.01 = 600, 0.1 = 60 pts
+	float bSplineStepMin = 0.001;
+	float bSplineStepMax = 0.1;
 	bool regenerateWireframe = false;
 	bool editPointMode = false;
 
@@ -373,7 +373,7 @@ int main() {
 
 			//paramaters for the smoothness of the curve of the wire
 			if (selectedModeIndex == 2) {
-				change |= ImGui::SliderFloat("Smoothness of wire curve", &wireIncrement, wireIncMin, wireIncMax);
+				change |= ImGui::SliderFloat("Bspline step size (Smoothness of wire curve)", &bSplineStepSize, bSplineStepMin, bSplineStepMax);
 			}
 
 			//if the regenerate wireframe button is clicked
@@ -385,18 +385,17 @@ int main() {
 				
 				//1 is regular, 2 is natural
 				if(selectedModeIndex == 1) {
-					RandomizeWireframe(false, wireIncrement, &models[selectedModelName]);
+					RandomizeWireframe(false, bSplineStepSize, &models[selectedModelName]);
 				}else if (selectedModeIndex == 2) {
-					RandomizeWireframe(true, wireIncrement, &models[selectedModelName]);
+					RandomizeWireframe(true, bSplineStepSize, &models[selectedModelName]);
 				}
 			}
 		}
 
 		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
 
-
 		if (selectedModeIndex != 0) {
-			if (change |= ImGui::Button("Export OBJ")) {
+			if (ImGui::Button("Export OBJ")) {
 
 				ConvertWireframeToOBJ(&wireframeModel, fileLocation);
 			}
@@ -426,7 +425,7 @@ int main() {
 
 			}else if (selectedModeIndex == 2) {
 
-				wireframeModel = ConvertModelToNaturalWireframe(wireRoundness, wireIncrement, wireThickness, &models[selectedModelName]);
+				wireframeModel = ConvertModelToNaturalWireframe(wireRoundness, bSplineStepSize, wireThickness, &models[selectedModelName]);
 				wireframeModel.bind();
 			}else {
 
