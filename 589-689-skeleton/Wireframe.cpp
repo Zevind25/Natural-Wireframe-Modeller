@@ -6,6 +6,7 @@
 #include <unordered_set>
 #include <windows.h>
 #include <algorithm> // Required for std::max
+#include <random>
 
 //MARK: create wire section
 
@@ -348,18 +349,38 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     halfEdgeInfo* currentHE;
 
     //heavy duty density reduction
-    //FIXME: IDK BRAIN PLS -> CHECK NOTES PHONE
+    //shoutout ChatGPT for helping me get this working
     int loopCycleNum = 0;
     int total = model->cpuGeom.halfEdgeDict.size();
-    int skipPercent = (*densityReductionVec)[2], skipPercent2 = (*densityReductionVec)[3];
-    int skipInterval = (std::max)(1, total * (skipPercent) / 100);
 
-    printf("%d\n", skipInterval);
-    // exit(69);
-    
+    std::vector<bool> skipFlags(total, false);
+
+    //saving some calculations is density disabled
+    if ((*densityReductionVec)[2]) {
+
+        int numToSkip = total * (*densityReductionVec)[2] / 100;
+        numToSkip += (total - numToSkip) * (*densityReductionVec)[3] / 100;
+
+        for (int i = 0; i < numToSkip; ++i) {
+            skipFlags[i] = true;
+        }
+
+        std::random_device rd;
+        std::mt19937 gen(rd());
+
+        // Efficient partial Fisher-Yates shuffle to mark skip slots
+        for (int i = 0; i < numToSkip; ++i) {
+            int j = i + gen() % (total - i);
+            std::iter_swap(skipFlags.begin() + i, skipFlags.begin() + j);
+        }
+
+    }
+
     //FIXME:
     //the other bug is that the wires seem to connect to random ones for some reason
         //also happens in the cube
+        //theoretically fixed last night
+        //ive noticed that there are still some "tips" -> idk why or how
 
     //for each half edge
     //FIXME: THERE IS A CASE WHERE I HAVE NOT ENOUGH EDGES TO MAKE ANOTHER CURVE OF GIVEN DEGREE
@@ -369,12 +390,8 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     for (auto elem : model->cpuGeom.halfEdgeDict) {
 
         //heavy duty density reduction
-        //FIXME: IDK BRAIN PLS -> CHECK NOTES PHONE
-        if (loopCycleNum % skipInterval == 0) {
-            loopCycleNum++;
+        if (skipFlags[loopCycleNum++] && (*densityReductionVec)[2]) {
             continue;
-        }else {
-            loopCycleNum++;
         }
 
         //getting the actual half edge

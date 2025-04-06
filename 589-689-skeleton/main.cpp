@@ -264,7 +264,7 @@ int main() {
 	//element 1 = inner edge pair added to skip list
 	//element 2 = % skipped half edges
 	//element 3 = % skipped of skipped half edges
-	std::vector<int> densityReductionVec = {1, 1, 99, 99};
+	std::vector<int> densityReductionVec = {1, 1, 70, 0};
 	int order = 3;
 	int maxSplineLength = order + 1;
 
@@ -435,10 +435,10 @@ int main() {
 				}
 
 				if (densityReductionVec[1]) {
-					change |= ImGui::SliderInt("Large Density Reduction", &densityReductionVec[2], 0, 100);
+					change |= ImGui::SliderInt("Large Density Reduction", &densityReductionVec[2], 0, 99);
 
 					if (densityReductionVec[2]) {
-						change |= ImGui::SliderInt("EXTREME Density Reduction", &densityReductionVec[3], 0, 100);
+						change |= ImGui::SliderInt("EXTREME Density Reduction", &densityReductionVec[3], 0, 99);
 					}else {
 						densityReductionVec[3] = 0;
 					}
