@@ -332,7 +332,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     //TODO: maybe swap to half edge traverse over whole mesh
 
     //vars to make code cleaner/more efficient
-    glm::vec3 v1, v2, edgeVec, outDir, vertNormal, nextNormal, rotAxis;
+    glm::vec3 v1, v2, edgeVec, outDir, vertNormal, nextNormal, rotAxis, nextEdgeVec;
     std::optional<glm::vec3> v3;
     std::vector<glm::vec3> controlPoints;
     vertexInfo* currentVert;
@@ -454,7 +454,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 prevHE = nextHE;
             }
         }
-        printf("\n");
 
         //making sure the curve point list is reset
         curvePoints.clear();
@@ -465,6 +464,11 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         GenerateBSpline(bSplineStepSize, order, controlPoints.size(), &controlPoints, &curvePoints);
 
         //setting the first vertex normal
+        //FIXME: this should calculate some random shit for the first one
+            //idk if better place for this
+        // auto tangent = glm::normalize(curvePoints[1] - curvePoints[0]);
+        // glm::vec3 other = (std::abs(tangent.x) < std::abs(tangent.y)) ? glm::vec3(1,0,0) : glm::vec3(0,1,0);
+        // vertNormal = glm::normalize(glm::cross(tangent, other));
         vertNormal = model->cpuGeom.vertexDict[currentHE->vertID].normal;
 
         //clearing out the prev wire points so they dont randomly connect across the map
@@ -494,10 +498,22 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //do not calculate the next one if we are about to be at the last edge
             if (i < curvePoints.size() - 2) {
                 v3 = curvePoints[i+2];
-                rotAxis = glm::cross(edgeVec, curvePoints[i+2] - v2);
-                rotAngle = glm::acos(glm::dot(edgeVec, glm::normalize(curvePoints[i+2] - v2)));
-                auto temp = curvePoints[i+2] - v2;
-                nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
+                nextEdgeVec = glm::normalize((*v3) - v2);
+                rotAxis = glm::cross(edgeVec, nextEdgeVec);
+
+                //if the two vectors are the exact same or exact opp (happens at sharp turns sometimes)
+                //we only really care if they are the the same (it tries to rotate 360 degrees)
+                if (rotAxis == glm::vec3(0)) {
+                    // if (edgeVec == nextEdgeVec) {
+
+                    //     //FIXME: there might be a bug in here still, found something else that is interesting
+                    //     rotAngle = 0;
+                    //     nextNormal = vertNormal;
+                    // }
+                }else {
+                    rotAngle = glm::acos(glm::dot(edgeVec, nextEdgeVec));
+                    nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
+                }
 
                 //trig!
                 float radius = wireThickness/2.0f;
