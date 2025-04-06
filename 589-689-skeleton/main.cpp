@@ -41,10 +41,25 @@ public:
 		updateUniformLocations();
 	}
 
+	//MARK: camera movement
+
 	virtual void keyCallback(int key, int scancode, int action, int mods) {
 		if (key == GLFW_KEY_R && action == GLFW_PRESS) {
 			shader.recompile();
 			updateUniformLocations();
+		}
+		//TODO: add camera movement controls
+		if (key == GLFW_KEY_W && action == GLFW_PRESS)  {
+			
+		}
+		if (key == GLFW_KEY_A && action == GLFW_PRESS) {
+			
+		}
+		if (key == GLFW_KEY_S && action == GLFW_PRESS) {
+			
+		}
+		if (key == GLFW_KEY_D && action == GLFW_PRESS) {
+			
 		}
 	}
 
@@ -165,6 +180,8 @@ int main() {
 
 	GLDebug::enable();
 
+	//MARK: windows vs linux
+
 	// SHADERS
 	//FIXME: I EDITED THIS BECAUSE MINE BUILDS DIFFERENTLY. SWAP THE COMMENTS FOR SUBMISSION
 	// ShaderProgram shader("shaders/test.vert", "shaders/test.frag");
@@ -179,6 +196,8 @@ int main() {
 	//the location of the file (for exporting purposes)
 	std::string fileLocation;
 
+	//MARK: models import
+
 	// A "dictionary" that maps models' ImGui display names to their ModelInfo.
 	// Because ModelInfo has no default constructor
 	// (and there's no good one for it in its current form)
@@ -188,7 +207,7 @@ int main() {
 	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
 	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
 	// models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
-	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
+	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
 	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
 	// models.emplace("Torus", ModelInfo("../models/torus.obj"));
 	// models.emplace("Exported", ModelInfo("../models/testExport.obj"));
@@ -234,14 +253,20 @@ int main() {
 	int selectedModeIndex = 0;
 	std::string selectedModeName = mode.at(selectedModeIndex);
 
+	//MARK: user controls
+
+	//user controls
 	int wireRoundness = 3;
-	int wireRoundMax = 10;
-	float wireThickness = 0.3;//0.01;
-	float bSplineStepSize = 0.3;//0.01; //0.01 = 600, 0.1 = 60 pts
-	float bSplineStepMin = 0.001;
-	float bSplineStepMax = 0.1;
-	bool regenerateWireframe = false;
+	float wireThickness = 0.01;
+	float bSplineStepSize = 0.01;
 	bool editPointMode = false;
+	//element 0 = inner half edge added to skip list
+	//element 1 = inner edge pair added to skip list
+	//element 2 = % skipped half edges
+	//element 3 = % skipped of skipped half edges
+	std::vector<int> densityReductionVec = {1, 1, 99, 99};
+	int order = 3;
+	int maxSplineLength = order + 1;
 
 	// Set the initial, default values of the shading uniforms.
 	shader.use();
@@ -260,6 +285,8 @@ int main() {
 		ImGui::Begin("Settings");
 
 		bool change = false; // Whether any ImGui variable's changed.
+
+		//MARK: model select
 
 		// A drop-down box for choosing the 3D model to render.
 		if (ImGui::BeginCombo("Model", selectedModelName.c_str()))
@@ -283,9 +310,10 @@ int main() {
 			change = true;
 		}
 
+		//MARK: texture select
+
 		// Only display the texture dropdown if applicable.
-		if (models.at(selectedModelName).hasUVs())
-		{
+		if (models.at(selectedModelName).hasUVs()) {
 			// A drop-down box for choosing the texture to use.
 			if (ImGui::BeginCombo("Texture", selectedTexName.c_str()))
 			{
@@ -331,9 +359,10 @@ int main() {
 			// change |= ImGui::Checkbox("Simple wireframe", &simpleWireframe);
 		}
 
+		//MARK: mode select
+
 		// A drop-down box for choosing the display mode
-		if (ImGui::BeginCombo("Mode", selectedModeName.c_str()))
-		{
+		if (ImGui::BeginCombo("Mode", selectedModeName.c_str())) {
 
 			// Then, present our dictionary's contents as other texture options.
 			for (int i = 0; i < mode.size(); i++) {
@@ -353,12 +382,14 @@ int main() {
 			change = true;
 		}
 
+		//MARK: wireframe UI
+
 		//this means we have a wireframe mode selected
 		if (selectedModeIndex != 0) {
 
 			//show a slider for number of points in "pipes"
 				//how round do i want the "wires" in the wireframe
-			change |= ImGui::SliderInt("Roundness of wires", &wireRoundness, 3, wireRoundMax);
+			change |= ImGui::SliderInt("Roundness of wires", &wireRoundness, 3, 10);
 
 			//slider for wire thickness
 				//will probably cause errors if too thick so that wires overlap (with the 3d mesh)
@@ -371,17 +402,55 @@ int main() {
 				wireThickness = round(wireThickness / step) * step;
 			}
 
+			//MARK: natural wireframe UI
+
 			//paramaters for the smoothness of the curve of the wire
 			if (selectedModeIndex == 2) {
-				change |= ImGui::SliderFloat("Bspline step size (Smoothness of wire curve)", &bSplineStepSize, bSplineStepMin, bSplineStepMax);
+
+				change |= ImGui::SliderInt("Max Spline Length", &maxSplineLength, 3, 20);
+
+				change |= ImGui::SliderInt("Order of Curves", &order, 3, maxSplineLength);
+
+				change |= ImGui::SliderFloat("Bspline step size (Smoothness of wire curve)", &bSplineStepSize, 0.005, 0.1);
+
+				//density reduction
+				//TODO: might move out so that can reduce for both regular and natural wireframe
+				bool densityReduction1 = densityReductionVec[0];
+				bool densityReduction2 = densityReductionVec[1];
+				if (ImGui::Checkbox("Simple Density Reduction", &densityReduction1)) {
+					densityReductionVec[0] = densityReduction1;
+
+					change  = true;
+				}
+				if (densityReductionVec[0]) {
+					if (ImGui::Checkbox("Medium Density Reduction", &densityReduction2)) {
+						densityReductionVec[1] = densityReduction2;
+
+						change  = true;
+					}
+
+				}else {
+					
+					densityReductionVec[1] = 0;
+				}
+
+				if (densityReductionVec[1]) {
+					change |= ImGui::SliderInt("Large Density Reduction", &densityReductionVec[2], 0, 100);
+
+					if (densityReductionVec[2]) {
+						change |= ImGui::SliderInt("EXTREME Density Reduction", &densityReductionVec[3], 0, 100);
+					}else {
+						densityReductionVec[3] = 0;
+					}
+				}else {
+
+					//making sure if density reduction is turned off, its not hidden in the bg
+					densityReductionVec[2] = 0;
+				}
 			}
 
 			//if the regenerate wireframe button is clicked
 			if (ImGui::Button("Regenerate wireframe")) {
-
-				//TODO: replace with a function call to the regenerate function. might have to do it in the if(change) below tho idk
-					//bool was initially made so i could switch it off when done
-				regenerateWireframe = true;
 				
 				//1 is regular, 2 is natural
 				if(selectedModeIndex == 1) {
@@ -391,6 +460,8 @@ int main() {
 				}
 			}
 		}
+
+		//MARK: misc UI
 
 		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
 
@@ -414,6 +485,9 @@ int main() {
 		glPolygonMode(GL_FRONT_AND_BACK, (simpleWireframe ? GL_LINE : GL_FILL) );
 
 		shader.use();
+
+		//MARK: if change
+
 		if (change) {
 
 			//the actual conversion to wireframe models
@@ -425,7 +499,7 @@ int main() {
 
 			}else if (selectedModeIndex == 2) {
 
-				wireframeModel = ConvertModelToNaturalWireframe(wireRoundness, bSplineStepSize, wireThickness, &models[selectedModelName]);
+				wireframeModel = ConvertModelToNaturalWireframe(wireRoundness, bSplineStepSize, wireThickness, &models[selectedModelName], &densityReductionVec, order, maxSplineLength);
 				wireframeModel.bind();
 			}else {
 

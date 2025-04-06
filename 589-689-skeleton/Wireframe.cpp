@@ -4,9 +4,29 @@
 #include <fstream>
 #include <filesystem>
 #include <unordered_set>
+#include <windows.h>
+#include <algorithm> // Required for std::max
+
+//MARK: create wire section
 
 //function to calculate and add the wire portion given the section of a curve
-void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, glm::vec3 endVert) {
+std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, std::vector<glm::vec3> initVerts, glm::vec3 endVert) {
+
+    //return value. the points that make up the shape
+        //FIXME: i think secondpoint1 and 2 go in here
+            //make sure to not duplicate the first point in the return shape in this list
+    std::vector<glm::vec3> endShapePoints;
+
+    //creating vars here for easy to follow code
+        //these are the points for the two triangles that need to be made here to display
+    glm::vec3 pointV1;
+    glm::vec3 pointV2;
+    glm::vec3 trianglePoint;
+
+    glm::vec3 secondPointV2;
+    
+    float angle;
+    glm::vec3 pointOffset;
 
     //now i can place the points in the output model
         //go forward in the "out" direction by the wireThickness/2
@@ -15,74 +35,80 @@ void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeM
     //2 triangles
     for (int i = 0; i < roundness; i++) {
 
-        //creating vars here for easy to follow code
-            //these are the points for the two triangles that need to be made here to display
-        glm::vec3 pointV1;
-        glm::vec3 pointV2;
-        glm::vec3 trianglePoint1;
-
-        glm::vec3 secondPointV1;
-        glm::vec3 secondPointV2;
-
         //first triangle
 
         //calculating the point offset from the center
             //to make the points appear at corect intervals and distances around the original vertex
-        float angle = (i / float(roundness)) * glm::pi<float>()*2.0f;
-        glm::vec3 pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+        angle = (i / float(roundness)) * glm::pi<float>()*2.0f;
+        pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
 
-        pointV1 = startVert + pointOffset * (wireThickness / 2.0f);
+        //if i have init points, skip compute
+        if (initVerts.size() > 0) {
+            pointV1 = initVerts[i];
+        }else{
+
+            pointV1 = startVert + pointOffset * (wireThickness / 2.0f);
+        }
+
+        //have to calc this (end vert)
         pointV2 = endVert + pointOffset * (wireThickness / 2.0f);
+
+        //add the end shape point
+        endShapePoints.push_back(pointV2);
     
         //add the 2 edge adjacent point to the wireframe points list
         wireframeModel->cpuGeom.verts.push_back(pointV1);
         wireframeModel->cpuGeom.verts.push_back(pointV2);
 
-        //add the point to actually make triangles out of everything
-            //i + 1 point for v1. (unless i = roundness - 1, then i = 0'th point)
-        if (i == roundness - 1) {
-            trianglePoint1 = startVert + right * (wireThickness / 2.0f);
+        //don't calc triangle point if not needed
+        if (initVerts.size() > 0) {
 
-            wireframeModel->cpuGeom.verts.push_back(trianglePoint1);
+            if (i == roundness - 1) {
+
+                trianglePoint = initVerts[0];
+            }else {
+                trianglePoint = initVerts[i+1];
+            }
+
         }else {
 
-            angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
-            pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
-            trianglePoint1 = startVert + pointOffset * (wireThickness / 2.0f);
+            //add the point to actually make triangles out of everything
+                //i + 1 point for v1. (unless i = roundness - 1, then i = 0'th point)
+            if (i == roundness - 1) {
+                trianglePoint = startVert + right * (wireThickness / 2.0f);
+            }else {
 
-            wireframeModel->cpuGeom.verts.push_back(trianglePoint1);
+                angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
+                pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
+                trianglePoint = startVert + pointOffset * (wireThickness / 2.0f);
+            }
         }
 
-        //second triangle (yes i know i couldve collapsed this into the earlier if, this makes it easier for me to follow)
+        //add the point to the final list
+        wireframeModel->cpuGeom.verts.push_back(trianglePoint);
 
-        //same boundary wrap around case as above
+        //second triangle
+
+        //they share a point
+        wireframeModel->cpuGeom.verts.push_back(trianglePoint);
+
+        //have to calc this (end vert)
         if (i == roundness - 1) {
 
-            //add the 2 edge adjacent point to the wireframe points list
-            secondPointV1 = startVert + right * (wireThickness / 2.0f);
             secondPointV2 = endVert + right * (wireThickness / 2.0f);
 
-            wireframeModel->cpuGeom.verts.push_back(secondPointV1);
-            wireframeModel->cpuGeom.verts.push_back(secondPointV2);
-
-            //add the point to actually make triangles out of everything
-            wireframeModel->cpuGeom.verts.push_back(pointV2);
-
         }else {
 
             angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
             pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
 
-            //add the 2 edge adjacent point to the wireframe points list
-            secondPointV1 = startVert + pointOffset * (wireThickness / 2.0f);
             secondPointV2 = endVert + pointOffset * (wireThickness / 2.0f);
-
-            wireframeModel->cpuGeom.verts.push_back(secondPointV1);
-            wireframeModel->cpuGeom.verts.push_back(secondPointV2);
-
-            //add the point to actually make triangles out of everything
-            wireframeModel->cpuGeom.verts.push_back(pointV2);
         }
+        
+        wireframeModel->cpuGeom.verts.push_back(secondPointV2);
+
+        //add the point to actually make triangles out of everything
+        wireframeModel->cpuGeom.verts.push_back(pointV2);
 
         //FIXME: testing adding some random normals
             //make this calc new vertex normals -> or face normals if i don't care enough
@@ -93,7 +119,11 @@ void CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeM
         wireframeModel->cpuGeom.normals.push_back(outDir);
         wireframeModel->cpuGeom.normals.push_back(outDir);
     }
+
+    return endShapePoints;
 }
+
+//MARK: calc delta
 
 //binary search!
 int calcDelta(float u, int k, int m, std::vector<int>* knots) {
@@ -113,6 +143,8 @@ int calcDelta(float u, int k, int m, std::vector<int>* knots) {
     
     return -1;
 }
+
+//MARK: generate bspline
 
 //function to add all the bspline discretized points to the curve points vector
 //pretty much copied over from A2
@@ -178,6 +210,8 @@ void GenerateBSpline(float bSplineStepSize, int order, int controlPointSize, std
 
 }
 
+//MARK: regular wireframe
+
 //will go through the half edge data struct and use all edges to make wires
 //the geometry will be a little cooked in the intersections i think
     //not sure how to fix it off the top rn tho
@@ -229,6 +263,7 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
     glm::vec3 v2;
     glm::vec3 edgeVec;
     glm::vec3 outDir;
+    std::vector<glm::vec3> prevWireSectionPoints;
 
     //for each half edge
     for (auto elem : model->cpuGeom.halfEdgeDict) {
@@ -255,7 +290,15 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
         //makes a plane for the points to be plotted on
         outDir = glm::normalize(glm::cross(edgeVec, he->normal));
 
-        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, v2);
+        //FIXME: having the prev wire sections doesnt work well for this because of the sharp change in angle
+            //the points dont work out nicely
+            //my theoretical fix is to take into account the next edgevec so i can push + pull the points of the wire for the current edgevec based on the sharpness of angle
+                //this is to fix the inconsistent width -> im about to try this on the natural one too.
+                //would require me to find the next edgevec which is annoying in a for each loop
+                    //might have to switch it to a half edge iteration
+                        //to do this I would have to go next (do calc), next(do calc), pair(do calc) instead of whats in my notes
+        // prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, prevWireSectionPoints, v2);
+        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, prevWireSectionPoints, v2);
 
         //adding the pair of the visited half edge to the unordered set
             //can only add the pair, because we will never get back to this specific he
@@ -268,6 +311,8 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
     return wireframeModel;
 }
 
+//MARK: natural wireframe
+
 //will go through the half edge data struct and pick points that are along a chain of edges
 //with a random number of points (within a range) for each curve to make wireframe
     //between some parameters either i choose, or expose to the user
@@ -278,27 +323,15 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
     //i think it will be best to draw the points along the curve in "straight lines" rather than "circles"
         //im thinking about rendering geometry but i dont actually know what will be best
             //maybe draw it in quads???? cause i somehow need to define faces for the eventual export .obj
-ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, float wireThickness, ModelInfo* model) {
+ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, float wireThickness, ModelInfo* model, std::vector<int>* densityReductionVec, int order, int maxSplineLength) {
 
     ModelInfo wireframeModel = ModelInfo();
 
     //bspline related vars
-    int order = 3;
-    int maxSplineLength = 6;
     int minSplineLength = order;
     int numSegmentsInCurve;
 
-    //TODO:
-    //need to go through the edge list
-        //find a random spline length
-        //find the spline
-            //will probably have to swap to a different kind of loop (half edge traverse?)
-                //because i have to make sure i dont use the same edge multiple times
-                //could dupe the edge dict and remove elements
-        //create the control point vector
-        //go through the control point vector drawing triangles
-        //figure out connections at the end of each spline
-            //same issue as the regular wireframe (holes)
+    //TODO: maybe swap to half edge traverse over whole mesh
 
     //vars to make code cleaner/more efficient
     glm::vec3 v1, v2, edgeVec, outDir, vertNormal, rotAxis;
@@ -306,18 +339,43 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     vertexInfo* currentVert;
     std::vector<glm::vec3> curvePoints;
     float rotAngle;
+    std::vector<glm::vec3> prevWireSectionPoints;
 
     //list of visited half edges
-    std::unordered_set<halfEdgeInfo*> outerVisitedHalfEdges, innerVisitedHalfEdges;
+    std::unordered_set<halfEdgeInfo*> outerVisitedHalfEdges;
 
     //current half edge
     halfEdgeInfo* currentHE;
+
+    //heavy duty density reduction
+    //FIXME: IDK BRAIN PLS -> CHECK NOTES PHONE
+    int loopCycleNum = 0;
+    int total = model->cpuGeom.halfEdgeDict.size();
+    int skipPercent = (*densityReductionVec)[2], skipPercent2 = (*densityReductionVec)[3];
+    int skipInterval = (std::max)(1, total * (skipPercent) / 100);
+
+    printf("%d\n", skipInterval);
+    // exit(69);
+    
+    //FIXME:
+    //the other bug is that the wires seem to connect to random ones for some reason
+        //also happens in the cube
 
     //for each half edge
     //FIXME: THERE IS A CASE WHERE I HAVE NOT ENOUGH EDGES TO MAKE ANOTHER CURVE OF GIVEN DEGREE
         //either leave them blank or make it regular wires/reduce degree
         //or could let the control points act on it, but not draw the geometry for overlapping half edges
+        //what i currently have is cycles are allowed, so this doesnt matter
     for (auto elem : model->cpuGeom.halfEdgeDict) {
+
+        //heavy duty density reduction
+        //FIXME: IDK BRAIN PLS -> CHECK NOTES PHONE
+        if (loopCycleNum % skipInterval == 0) {
+            loopCycleNum++;
+            continue;
+        }else {
+            loopCycleNum++;
+        }
 
         //getting the actual half edge
         currentHE = &model->cpuGeom.halfEdgeDict[elem.first];
@@ -330,9 +388,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
 
         //means we have not been to this edge, so mark it down
         outerVisitedHalfEdges.emplace(currentHE);
-        //FIXME: im not sure i actually want this behaviour
-            //the odds of making the same curve are low
-            //this only affects the density of the resulting wireframe
         outerVisitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[currentHE->pairHEID]);
 
         //get the length of the bspline to create
@@ -341,32 +396,44 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         //making sure the control point list is reset
         controlPoints.clear();
 
+        //initializing this variable here so i can have correct checking in the loop
+        halfEdgeInfo* nextHE = currentHE;
+
         //get a chain of half edges of numSegmentsInCurve length
             //get their control points for the b spline curve
             //add the half edges to the visited list
-            //FIXME: BRUTE FORCED 4 INSTEAD OF numSegmentsInCurve
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < numSegmentsInCurve; i++) {
 
-            //if we have already been to this EDGE
-                //in the inner loop one
-            if (innerVisitedHalfEdges.find(currentHE) != innerVisitedHalfEdges.end()) {
-                continue;
-            }
+            //i've allowed cycles because making it nice with no cycles SUCKED for performance (in theory) and figuring it out
 
-            //adds the current half edge and its pair to the visited list (to prevent duplicate geom)
-            innerVisitedHalfEdges.emplace(currentHE);
-            innerVisitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[currentHE->pairHEID]);
+            //density reduction
+            if ((*densityReductionVec)[0]) {
+                outerVisitedHalfEdges.emplace(nextHE);
+                if ((*densityReductionVec)[1]) {
+                    outerVisitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[nextHE->pairHEID]);
+                }
+            }            
 
             //find the vertex that starts the current half edge
-            currentVert = &model->cpuGeom.vertexDict[currentHE->vertID];
+            currentVert = &model->cpuGeom.vertexDict[nextHE->vertID];
 
             //adds the coords to the control point list
             controlPoints.emplace_back(currentVert->coords);
 
-            //gets the next half edge
-            //TODO: randomly choosing between one of the possible half edges
-                //make sure that i dont accidentally take the pair
-            currentHE = &model->cpuGeom.halfEdgeDict[currentHE->nextHEID];
+            //gets the next half edge by randomly choosing between one of the possible half edges
+            //made sure it doesnt go backwards and pick the pair of where it came from
+            //always gets something that works on the second try (at worst), so could lead to slightly less cool results than better random
+                //i technically could have checked every hw im going to to see if I ever cycle, but that's too much compute i cant spare
+            int index = rand() % currentVert->heIDList.size();
+            nextHE = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[currentVert->heIDList[index]].nextHEID];
+            if (elem.first == nextHE->pairHEID) {
+                if (index < currentVert->heIDList.size() - 1) {
+                    index++;
+                }else {
+                    index--;
+                }
+                nextHE = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[currentVert->heIDList[index]].nextHEID];
+            }
         }
 
         //making sure the curve point list is reset
@@ -374,7 +441,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
 
         //makes the bspline given relevant params and places the points in the curve points vector
         //inc, k, m, control points, vec to write to
-            //TODO: to fix the above problem, could add param here that says, use the control points, but don't generate curve points past here
+            //TODO: to fix the above problem (remaining edges), could add param here that says, use the control points, but don't generate curve points past here
         GenerateBSpline(bSplineStepSize, order, controlPoints.size(), &controlPoints, &curvePoints);
 
         //setting the first vertex normal
@@ -399,8 +466,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
             //makes a plane for the points to be plotted on
             outDir = glm::normalize(glm::cross(edgeVec, vertNormal));
 
-            //FIXME: the error is here. it doesnt connect the different segments of the wire along the curve
-            CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, vertNormal, v1, v2);
+            prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, vertNormal, v1, prevWireSectionPoints, v2);
 
             //updating the vertNormal to be the vertex normal for the next point using parallel transport frame
             //do not calculate the next one if we are about to be at the last edge
@@ -411,9 +477,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 vertNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
             }
         }
-
-        //FIXME: so that it onyl draws 1 curve for testing
-        break;
     }
 
     //prep the gpu geometry here
@@ -422,6 +485,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     return wireframeModel;
 }
 
+//MARK: randomize wireframe
 
 //randomizes the wireframe model
 void RandomizeWireframe(bool isNaturalWireframe, float bSplineStepSize, ModelInfo* model) {
@@ -439,6 +503,8 @@ void RandomizeWireframe(bool isNaturalWireframe, float bSplineStepSize, ModelInf
     }
 
 }
+
+//MARK: convert to obj
 
 //function to write the wireframe mesh into a .obj file
 void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation) {

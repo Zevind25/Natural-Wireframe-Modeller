@@ -49,7 +49,8 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 				tinyobj::index_t idxNext;
 				int vertUniqueIDNext = 0;
 
-				geom.vertexDict[vertUniqueID].heID = halfEdgeUniqueID;
+				//adding the current half edge to the vertex list
+				geom.vertexDict[vertUniqueID].heIDList.emplace_back(halfEdgeUniqueID);
 
 				//using the first half edge to identify a face
 				if (v == 0) {
@@ -189,63 +190,7 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 
 	//face normals = cross two edges
 	//then have to add the face normal to the vertex normals (weighted)
-
-
-
-	//TODO: CLEAN UP, KEPT IN CASE NEEDED LATER
-	// //calculate all new vertex normals based on weighted average of face normals
-	// if (geom.normals.size() > 0) {
-	// 	for (auto vertexInfo : geom.vertexDict) {
-
-	// 		glm::vec3 weightedSumFaceNormals;
-	// 		int neighbourCount = 0;
-
-	// 		//for every neighbour (inner loop) -> do while from slides
-	// 			//i need angle between (dan dm's) vec from
-	// 				//vertexInfo.second.coords and geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].vertID].coords
-	// 				//and vec from
-	// 				//vertexInfo.second.coords and geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].nextHEID].vertID].coords
-	// 			//multiplied by the face normal
-	// 				//geom.faceDict[geom.halfEdgeDict[vertexInfo.second.heID].faceID].normal
-	// 			//neighbourCount++;
-
-	// 		halfEdgeInfo* e = &geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].pairHEID];
-	// 		halfEdgeInfo* e_not = e;
-
-	// 		glm::vec3 currentPointCoords;
-	// 		glm::vec3 otherPointCoords;
-
-	// 		glm::vec3 line1;
-	// 		glm::vec3 line2;
-
-	// 		do {
-
-	// 			//current point
-	// 			currentPointCoords = vertexInfo.second.coords;
-
-	// 			//next point to make the first line
-	// 			otherPointCoords = geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].vertID].coords;
-	// 			line1 = otherPointCoords - currentPointCoords;
-
-	// 			//next next point to make the second line
-	// 			otherPointCoords = geom.vertexDict[geom.halfEdgeDict[geom.halfEdgeDict[geom.halfEdgeDict[vertexInfo.second.heID].nextHEID].nextHEID].vertID].coords;
-	// 			line2 = otherPointCoords - currentPointCoords;
-
-	// 			//add to the weighted normals
-	// 			weightedSumFaceNormals += glm::acos(glm::dot(line1, line2) / (glm::length(line1) * glm::length(line2))) * geom.faceDict[geom.halfEdgeDict[vertexInfo.second.heID].faceID].normal;
-
-	// 			e = &geom.halfEdgeDict[geom.halfEdgeDict[e->pairHEID].nextHEID];
-
-	// 			neighbourCount++;
-
-	// 		}while (e != e_not);
-
-
-	// 		//tada! per vertex normal
-	// 		vertexInfo.second.normal = glm::normalize(weightedSumFaceNormals / float(neighbourCount));
-	// 	}
-
-	// }
+	//TODO: ask prof if he wants me to do this math
 
 	return geom;
 }
