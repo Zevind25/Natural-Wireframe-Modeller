@@ -447,6 +447,10 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         //setting the first vertex normal
         vertNormal = model->cpuGeom.vertexDict[currentHE->vertID].normal;
 
+        //clearing out the prev wire points so they dont randomly connect across the map
+        //TODO: this can be removed if going to a half edge traverse
+        prevWireSectionPoints.clear();
+
         //for each vert in the bspline curve, make the wire segment
             //starts at 1 as i already have the info for the first vert
             //only goes to size-2 cause of bound condition
