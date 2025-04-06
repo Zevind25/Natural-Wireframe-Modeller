@@ -1,6 +1,7 @@
 #include "ModelInfo.h"
+#include <optional>
 
-std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, std::vector<glm::vec3> initVerts, glm::vec3 endVert);
+std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, std::vector<glm::vec3> initVerts, glm::vec3 endVert, float cornerWireThickness);
 
 int CalcDelta(float u, int k, int controlPointSize, std::vector<int>* knots);
 

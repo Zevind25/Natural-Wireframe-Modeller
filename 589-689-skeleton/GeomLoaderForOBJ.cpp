@@ -122,7 +122,6 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 					tinyobj::real_t ny = attrib.normals[3 * size_t(idx.normal_index) + 1];
 					tinyobj::real_t nz = attrib.normals[3 * size_t(idx.normal_index) + 2];
 					geom.normals.push_back(glm::vec3(nx, ny, nz));
-					geom.vertexDict[vertUniqueID].normal = glm::vec3(nx, ny, nz);
 				}
 				else {
 					// The skeleton is set up so that normals are required.
@@ -152,8 +151,21 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 			glm::vec3 sharedPoint = geom.verts[geom.verts.size() - 2];
 			glm::vec3 line1 = geom.verts[geom.verts.size() - 3] - sharedPoint;
 			glm::vec3 line2 = sharedPoint - geom.verts[geom.verts.size() - 1];
+			glm::vec3 faceNormal = glm::normalize(glm::cross(line1, line2));
 
-			geom.faceDict[faceUniqueID].normal = glm::normalize(glm::cross(line1, line2));
+			geom.faceDict[faceUniqueID].normal = faceNormal;
+
+			//update respective vertex normals
+				//these are the weighted sum of the face normals
+			for (int v = 0; v < numFaceVerts; v++) {
+
+				//unique vertex id (again)
+				tinyobj::index_t idx = shape.mesh.indices[vertIndexOffset + v];
+				int vertUniqueID = idx.vertex_index;
+
+				//add the face normal
+				geom.vertexDict[vertUniqueID].normal += faceNormal;
+			}
 
 			faceUniqueID++;
 
@@ -186,11 +198,11 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 		geom.halfEdgeDict[edge.second.initHEID].normal = normal;
 		geom.halfEdgeDict[geom.halfEdgeDict[edge.second.initHEID].pairHEID].normal = normal;
 	}
-	
 
-	//face normals = cross two edges
-	//then have to add the face normal to the vertex normals (weighted)
-	//TODO: ask prof if he wants me to do this math
+	//normalize all vertex normals (to complete the calculation)
+	for (auto& vert : geom.vertexDict) {
+		vert.second.normal = glm::normalize(vert.second.normal);
+	}
 
 	return geom;
 }

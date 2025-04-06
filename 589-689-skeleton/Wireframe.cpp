@@ -7,11 +7,12 @@
 #include <windows.h>
 #include <algorithm> // Required for std::max
 #include <random>
+#include <optional>
 
 //MARK: create wire section
 
 //function to calculate and add the wire portion given the section of a curve
-std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, std::vector<glm::vec3> initVerts, glm::vec3 endVert) {
+std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, ModelInfo* wireframeModel, glm::vec3 outDir, glm::vec3 right, glm::vec3 startVert, std::vector<glm::vec3> initVerts, glm::vec3 endVert, float cornerWireThickness) {
 
     //return value. the points that make up the shape
         //FIXME: i think secondpoint1 and 2 go in here
@@ -20,11 +21,7 @@ std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, Mod
 
     //creating vars here for easy to follow code
         //these are the points for the two triangles that need to be made here to display
-    glm::vec3 pointV1;
-    glm::vec3 pointV2;
-    glm::vec3 trianglePoint;
-
-    glm::vec3 secondPointV2;
+    glm::vec3 pointV1, pointV2, trianglePoint, secondTriV2;
     
     float angle;
     glm::vec3 pointOffset;
@@ -52,7 +49,7 @@ std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, Mod
         }
 
         //have to calc this (end vert)
-        pointV2 = endVert + pointOffset * (wireThickness / 2.0f);
+        pointV2 = endVert + pointOffset * (cornerWireThickness / 2.0f);
 
         //add the end shape point
         endShapePoints.push_back(pointV2);
@@ -96,17 +93,17 @@ std::vector<glm::vec3> CreateWireSection(int roundness, float wireThickness, Mod
         //have to calc this (end vert)
         if (i == roundness - 1) {
 
-            secondPointV2 = endVert + right * (wireThickness / 2.0f);
+            secondTriV2 = endVert + right * (cornerWireThickness / 2.0f);
 
         }else {
 
             angle = ((i+1) / float(roundness)) * glm::pi<float>()*2.0f;
             pointOffset = right * glm::cos(angle) + outDir * glm::sin(angle);
 
-            secondPointV2 = endVert + pointOffset * (wireThickness / 2.0f);
+            secondTriV2 = endVert + pointOffset * (cornerWireThickness / 2.0f);
         }
         
-        wireframeModel->cpuGeom.verts.push_back(secondPointV2);
+        wireframeModel->cpuGeom.verts.push_back(secondTriV2);
 
         //add the point to actually make triangles out of everything
         wireframeModel->cpuGeom.verts.push_back(pointV2);
@@ -298,8 +295,8 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
                 //would require me to find the next edgevec which is annoying in a for each loop
                     //might have to switch it to a half edge iteration
                         //to do this I would have to go next (do calc), next(do calc), pair(do calc) instead of whats in my notes
-        // prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, prevWireSectionPoints, v2);
-        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, prevWireSectionPoints, v2);
+        // prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, prevWireSectionPoints, v2, wireThickness);
+        CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, he->normal, v1, prevWireSectionPoints, v2, wireThickness);
 
         //adding the pair of the visited half edge to the unordered set
             //can only add the pair, because we will never get back to this specific he
@@ -335,12 +332,14 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     //TODO: maybe swap to half edge traverse over whole mesh
 
     //vars to make code cleaner/more efficient
-    glm::vec3 v1, v2, edgeVec, outDir, vertNormal, rotAxis;
+    glm::vec3 v1, v2, edgeVec, outDir, vertNormal, nextNormal, rotAxis;
+    std::optional<glm::vec3> v3;
     std::vector<glm::vec3> controlPoints;
     vertexInfo* currentVert;
     std::vector<glm::vec3> curvePoints;
     float rotAngle;
     std::vector<glm::vec3> prevWireSectionPoints;
+    float cornerWireThickness;
 
     //list of visited half edges
     std::unordered_set<halfEdgeInfo*> outerVisitedHalfEdges;
@@ -377,9 +376,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     }
 
     //FIXME:
-    //the other bug is that the wires seem to connect to random ones for some reason
-        //also happens in the cube
-        //theoretically fixed last night
         //ive noticed that there are still some "tips" -> idk why or how
 
     //for each half edge
@@ -414,7 +410,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         controlPoints.clear();
 
         //initializing this variable here so i can have correct checking in the loop
-        halfEdgeInfo* nextHE = currentHE;
+        halfEdgeInfo* nextHE = currentHE, *prevHE = currentHE;
 
         //get a chain of half edges of numSegmentsInCurve length
             //get their control points for the b spline curve
@@ -443,7 +439,8 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //i technically could have checked every hw im going to to see if I ever cycle, but that's too much compute i cant spare
             int index = rand() % currentVert->heIDList.size();
             nextHE = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[currentVert->heIDList[index]].nextHEID];
-            if (elem.first == nextHE->pairHEID) {
+
+            if (prevHE->vertID == nextHE->vertID) {
                 if (index < currentVert->heIDList.size() - 1) {
                     index++;
                 }else {
@@ -451,7 +448,13 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 }
                 nextHE = &model->cpuGeom.halfEdgeDict[model->cpuGeom.halfEdgeDict[currentVert->heIDList[index]].nextHEID];
             }
+
+            //updating the prev HE to be correct to prevent going to a he and going right back
+            if (i%2) {
+                prevHE = nextHE;
+            }
         }
+        printf("\n");
 
         //making sure the curve point list is reset
         curvePoints.clear();
@@ -487,16 +490,28 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
             //makes a plane for the points to be plotted on
             outDir = glm::normalize(glm::cross(edgeVec, vertNormal));
 
-            prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, vertNormal, v1, prevWireSectionPoints, v2);
-
             //updating the vertNormal to be the vertex normal for the next point using parallel transport frame
-            //do not calculate the next one if we are about to be at the last edge
+                //do not calculate the next one if we are about to be at the last edge
             if (i < curvePoints.size() - 2) {
+                v3 = curvePoints[i+2];
                 rotAxis = glm::cross(edgeVec, curvePoints[i+2] - v2);
                 rotAngle = glm::acos(glm::dot(edgeVec, glm::normalize(curvePoints[i+2] - v2)));
                 auto temp = curvePoints[i+2] - v2;
-                vertNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
+                nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
+
+                //trig!
+                float radius = wireThickness/2.0f;
+                cornerWireThickness = 2 * (1 / (glm::cos(rotAngle/2.0f) * (1/radius)));
+            }else {
+                //make sure the last one doesnt reuse the second last info
+                v3 = std::nullopt;
+                cornerWireThickness = wireThickness;
             }
+
+            prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, vertNormal, v1, prevWireSectionPoints, v2, cornerWireThickness);
+
+            //making sure the correct variable is updated for next iteration
+            vertNormal = nextNormal;
         }
     }
 
