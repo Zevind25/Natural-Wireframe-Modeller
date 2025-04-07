@@ -504,14 +504,27 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //if the two vectors are the exact same or exact opp (happens at sharp turns sometimes)
                 //we only really care if they are the the same (it tries to rotate 360 degrees)
                 if (rotAxis == glm::vec3(0)) {
-                    // if (edgeVec == nextEdgeVec) {
+                    if (edgeVec == nextEdgeVec) {
 
-                    //     //FIXME: there might be a bug in here still, found something else that is interesting
-                    //     rotAngle = 0;
-                    //     nextNormal = vertNormal;
-                    // }
+                        //FIXME: there might be a bug in here still, found something else that is interesting
+                        rotAngle = 0;
+                        nextNormal = vertNormal;
+                    }else {
+
+                        //FIXME: there might be a bug in here still, found something else that is interesting
+                        rotAngle = glm::half_pi<float>();
+                        nextNormal = vertNormal;
+                    }
                 }else {
+
                     rotAngle = glm::acos(glm::dot(edgeVec, nextEdgeVec));
+
+                    //if the two vectors arent quite parallel or towards each other
+                    //FIXME: this still might be wrong
+                    if (rotAngle > glm::half_pi<float>()) {
+                        rotAngle = -(rotAngle - glm::half_pi<float>());
+                    }
+
                     nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
                 }
 
@@ -522,6 +535,28 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //make sure the last one doesnt reuse the second last info
                 v3 = std::nullopt;
                 cornerWireThickness = wireThickness;
+            }
+
+            if (cornerWireThickness > (wireThickness * 100)) {
+
+                auto prevEdge = glm::normalize(curvePoints[i] - curvePoints[i - 1]);
+                auto prevAngle = glm::acos(glm::dot(edgeVec, prevEdge));
+
+                printf("prevAngle: %f\n", prevAngle);
+
+                printf("prevEdge: (%f, %f, %f)\n", prevEdge.x, prevEdge.y, prevEdge.z);
+
+                printf("edgeVec: (%f, %f, %f), nextEdgeVec: (%f, %f, %f)\n", 
+                       edgeVec.x, edgeVec.y, edgeVec.z, 
+                       nextEdgeVec.x, nextEdgeVec.y, nextEdgeVec.z);
+
+                printf("cross product: (%f, %f, %f)\n", rotAxis.x, rotAxis.y, rotAxis.z);
+
+                //somehow this is TWO PI, but i dont calc it? so its being copied over from the prev vert
+                    //FIXME: idk how its 2 pi
+                printf("rot angle: %f\n", rotAngle);
+
+                throw std::runtime_error("Something went wrong");
             }
 
             prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, vertNormal, v1, prevWireSectionPoints, v2, cornerWireThickness);
