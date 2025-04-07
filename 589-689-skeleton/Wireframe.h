@@ -12,7 +12,4 @@ ModelInfo ConvertModelToWireframe(int roundness, float wireThickness, ModelInfo*
 
 ModelInfo ConvertModelToNaturalWireframe(int roundness, float wireIncrement, float wireThickness, ModelInfo* model, std::vector<int>* densityReductionVec, int order, int maxSplineLength);
 
-
-void RandomizeWireframe(bool isNaturalWireframe, float wireIncrement, ModelInfo* model);
-
 void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation);

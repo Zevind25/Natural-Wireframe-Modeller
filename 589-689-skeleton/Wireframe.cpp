@@ -572,25 +572,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     return wireframeModel;
 }
 
-//MARK: randomize wireframe
-
-//randomizes the wireframe model
-void RandomizeWireframe(bool isNaturalWireframe, float bSplineStepSize, ModelInfo* model) {
-
-    //TODO: very easy to add undo states to this. simply record the current wireframe in a list before regenerating
-
-    if (isNaturalWireframe) {
-
-        //go through the half edge data struct and pick random edges to remove. go through edge list and add random half edges
-            //with extra spice, but this general idea
-    }else {
-
-        //this will store the original wireframe and simply go through random edges and delete their associated wires
-            //will store the original bc every time its clicked, the regenerated will be overwritten
-    }
-
-}
-
 //MARK: convert to obj
 
 //function to write the wireframe mesh into a .obj file

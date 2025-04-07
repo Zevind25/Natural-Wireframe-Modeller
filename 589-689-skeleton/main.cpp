@@ -251,6 +251,7 @@ int main() {
 	std::unordered_map<int, std::string> mode = {{0,"Regular Mode"}, {1,"Basic Wireframe"}, {2,"Natural Wireframe"}};
 
 	int selectedModeIndex = 0;
+	bool modelUpdate = false;
 	std::string selectedModeName = mode.at(selectedModeIndex);
 
 	//MARK: user controls
@@ -300,14 +301,18 @@ int main() {
 				// The use of "isSelected" just changes the colour of the box.
 				if (ImGui::Selectable(keyVal.first.c_str(), isSelected))
 				{
-					selectedModelName = keyVal.first;
-					keyVal.second.bind(); // Bind the selected model.
+					//no need to actually do anything if nothing has changed
+					if (selectedModelName != keyVal.first) {
+					
+						selectedModelName = keyVal.first;
+						keyVal.second.bind(); // Bind the selected model.
+						modelUpdate = true;
+					}
 				}
 				// Sets the initial focus when the combo is opened
 				if (isSelected) ImGui::SetItemDefaultFocus();
 			}
 			ImGui::EndCombo();
-			change = true;
 		}
 
 		//MARK: texture select
@@ -333,14 +338,17 @@ int main() {
 					// The use of "isSelected" just changes the colour of the box.
 					if (ImGui::Selectable(keyVal.first.c_str(), isSelected))
 					{
-						selectedTexName = keyVal.first;
-						keyVal.second.bind(); // Bind the selected texture.
+						//no need to actually do anything if nothing has changed
+						if (selectedTexName != keyVal.first) {
+							selectedTexName = keyVal.first;
+							keyVal.second.bind(); // Bind the selected texture.
+							change = true;
+						}
 					}
 					// Sets the initial focus when the combo is opened
 					if (isSelected) ImGui::SetItemDefaultFocus();
 				}
 				ImGui::EndCombo();
-				change = true;
 			}
 		}
 
@@ -372,14 +380,17 @@ int main() {
 				// The use of "isSelected" just changes the colour of the box.
 				if (ImGui::Selectable(mode.at(i).c_str(), isSelected))
 				{
-					selectedModeName = mode.at(i);
-					selectedModeIndex = i;
+					//no need to actually do anything if nothing has changed
+					if (selectedModeName != mode.at(i)) {
+						selectedModeName = mode.at(i);
+						selectedModeIndex = i;
+						modelUpdate = true;
+					}
 				}
 				// Sets the initial focus when the combo is opened
 				if (isSelected) ImGui::SetItemDefaultFocus();
 			}
 			ImGui::EndCombo();
-			change = true;
 		}
 
 		//MARK: wireframe UI
@@ -389,11 +400,11 @@ int main() {
 
 			//show a slider for number of points in "pipes"
 				//how round do i want the "wires" in the wireframe
-			change |= ImGui::SliderInt("Roundness of wires", &wireRoundness, 3, 10);
+			modelUpdate |= ImGui::SliderInt("Roundness of wires", &wireRoundness, 3, 10);
 
 			//slider for wire thickness
 				//will probably cause errors if too thick so that wires overlap (with the 3d mesh)
-			if (change |= ImGui::SliderFloat("Thickness of wires", &wireThickness, 0.01f, 1.0f)) {
+			if (modelUpdate |= ImGui::SliderFloat("Thickness of wires", &wireThickness, 0.01f, 1.0f)) {
 				
 				//step size
 				float step = 0.005f;
@@ -407,11 +418,11 @@ int main() {
 			//paramaters for the smoothness of the curve of the wire
 			if (selectedModeIndex == 2) {
 
-				change |= ImGui::SliderInt("Max Spline Length", &maxSplineLength, 3, 20);
+				modelUpdate |= ImGui::SliderInt("Max Spline Length", &maxSplineLength, 3, 20);
 
-				change |= ImGui::SliderInt("Order of Curves", &order, 3, maxSplineLength);
+				modelUpdate |= ImGui::SliderInt("Order of Curves", &order, 3, maxSplineLength);
 
-				change |= ImGui::SliderFloat("Bspline step size (Smoothness of wire curve)", &bSplineStepSize, 0.005, 0.1);
+				modelUpdate |= ImGui::SliderFloat("Bspline step size (Smoothness of wire curve)", &bSplineStepSize, 0.005, 0.1);
 
 				//density reduction
 				//TODO: might move out so that can reduce for both regular and natural wireframe
@@ -420,13 +431,13 @@ int main() {
 				if (ImGui::Checkbox("Simple Density Reduction", &densityReduction1)) {
 					densityReductionVec[0] = densityReduction1;
 
-					change  = true;
+					modelUpdate  = true;
 				}
 				if (densityReductionVec[0]) {
 					if (ImGui::Checkbox("Medium Density Reduction", &densityReduction2)) {
 						densityReductionVec[1] = densityReduction2;
 
-						change  = true;
+						modelUpdate  = true;
 					}
 
 				}else {
@@ -435,10 +446,10 @@ int main() {
 				}
 
 				if (densityReductionVec[1]) {
-					change |= ImGui::SliderInt("Large Density Reduction", &densityReductionVec[2], 0, 99);
+					modelUpdate |= ImGui::SliderInt("Large Density Reduction", &densityReductionVec[2], 0, 99);
 
 					if (densityReductionVec[2]) {
-						change |= ImGui::SliderInt("EXTREME Density Reduction", &densityReductionVec[3], 0, 99);
+						modelUpdate |= ImGui::SliderInt("EXTREME Density Reduction", &densityReductionVec[3], 0, 99);
 					}else {
 						densityReductionVec[3] = 0;
 					}
@@ -452,12 +463,7 @@ int main() {
 			//if the regenerate wireframe button is clicked
 			if (ImGui::Button("Regenerate wireframe")) {
 				
-				//1 is regular, 2 is natural
-				if(selectedModeIndex == 1) {
-					RandomizeWireframe(false, bSplineStepSize, &models[selectedModelName]);
-				}else if (selectedModeIndex == 2) {
-					RandomizeWireframe(true, bSplineStepSize, &models[selectedModelName]);
-				}
+				modelUpdate = true;
 			}
 		}
 
@@ -486,14 +492,14 @@ int main() {
 
 		shader.use();
 
-		//MARK: if change
+		//MARK: if model update
 
-		if (change) {
-
-			//the actual conversion to wireframe models
+		//the actual conversion to wireframe models
+		if (modelUpdate) {
 			if (selectedModeIndex == 1) {
 
 				//TODO: check the normals right here
+					//idr what this means but im scared to remove it
 				wireframeModel = ConvertModelToWireframe(wireRoundness, wireThickness, &models[selectedModelName]);
 				wireframeModel.bind();
 
@@ -505,6 +511,12 @@ int main() {
 
 				models.at(selectedModelName).bind();
 			}
+			modelUpdate = false;
+		}
+
+		//MARK: if change
+
+		if (change) {
 
 			// If any of our shading values was updated, we need to update the
 			// respective GLSL uniforms.
