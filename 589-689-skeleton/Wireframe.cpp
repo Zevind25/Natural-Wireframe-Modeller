@@ -521,8 +521,12 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
 
                     //if the two vectors arent quite parallel or towards each other
                     //FIXME: this still might be wrong
-                    if (rotAngle > glm::half_pi<float>()) {
+                        //might be because this will hit in cases where almost parallel and almost touching
+                        //added some shit to this, idk if better
+                    if (rotAngle > glm::half_pi<float>() && rotAxis.length() < 0.1) {
                         rotAngle = -(rotAngle - glm::half_pi<float>());
+                    }else if (rotAngle > glm::half_pi<float>() && rotAxis.length() > 0.9){
+                        rotAngle = (rotAngle - glm::half_pi<float>());
                     }
 
                     nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
@@ -537,6 +541,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 cornerWireThickness = wireThickness;
             }
 
+            //testing shit left over
             if (cornerWireThickness > (wireThickness * 100)) {
 
                 auto prevEdge = glm::normalize(curvePoints[i] - curvePoints[i - 1]);
