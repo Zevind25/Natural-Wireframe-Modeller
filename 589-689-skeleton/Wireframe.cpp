@@ -415,7 +415,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         //get a chain of half edges of numSegmentsInCurve length
             //get their control points for the b spline curve
             //add the half edges to the visited list
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < numSegmentsInCurve; i++) {
 
             //i've allowed cycles because making it nice with no cycles SUCKED for performance (in theory) and figuring it out
 

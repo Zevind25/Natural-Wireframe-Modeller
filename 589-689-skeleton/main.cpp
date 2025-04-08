@@ -206,7 +206,11 @@ int main() {
 	std::unordered_map<std::string, ModelInfo> models;
 	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
 	// models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
-	models.emplace("Test ..", ModelInfo("../models/untitled.obj"));
+	models.emplace("1", ModelInfo("../models/art/dryopithecusTri.obj"));
+	models.emplace("2", ModelInfo("../models/art/aAfarensisTri.obj"));
+	models.emplace("3", ModelInfo("../models/art/homoErectusGeorgicusTri.obj"));
+	models.emplace("4", ModelInfo("../models/art/neandrathalTri.obj"));
+	models.emplace("5", ModelInfo("../models/art/humanTri.obj"));
 	// models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
 	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
 	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
@@ -260,15 +264,15 @@ int main() {
 	//user controls
 	int wireRoundness = 3;
 	float wireThickness = 1;
-	float bSplineStepSize = 1;
+	float bSplineStepSize = 0.8f;
 	bool editPointMode = false;
 	//element 0 = inner half edge added to skip list
 	//element 1 = inner edge pair added to skip list
 	//element 2 = % skipped half edges
 	//element 3 = % skipped of skipped half edges
-	std::vector<int> densityReductionVec = {1, 1, 30, 0};
-	int order = 3;
-	int maxSplineLength = order + 1;
+	std::vector<int> densityReductionVec = {1, 1, 99, 96};
+	int order = 20;
+	int maxSplineLength = 100;
 
 	// Set the initial, default values of the shading uniforms.
 	shader.use();
