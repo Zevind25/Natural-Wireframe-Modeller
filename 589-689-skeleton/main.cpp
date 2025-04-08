@@ -210,12 +210,13 @@ int main() {
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
 	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
-	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
+	// models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
 	models.emplace("1", ModelInfo("../models/art/dryopithecusTri.obj"));
 	models.emplace("2", ModelInfo("../models/art/aAfarensisTri.obj"));
 	models.emplace("3", ModelInfo("../models/art/homoErectusGeorgicusTri.obj"));
 	models.emplace("4", ModelInfo("../models/art/neandrathalTri.obj"));
 	models.emplace("5", ModelInfo("../models/art/humanTri.obj"));
+	std::string currentModelName = "1";
 	// models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
 	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
 	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
@@ -269,7 +270,7 @@ int main() {
 	//user controls
 	int wireRoundness = 3;
 	float wireThickness = 1;
-	float bSplineStepSize = 0.8f;
+	float bSplineStepSize = 0.06f;
 	bool editPointMode = false;
 	//element 0 = inner half edge added to skip list
 	//element 1 = inner edge pair added to skip list
@@ -479,7 +480,27 @@ int main() {
 
 		//MARK: misc UI
 
-		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
+		// change |= ImGui::Checkbox("Edit the Points", &editPointMode);
+		if (ImGui::Checkbox("Edit the Points", &editPointMode)) {
+			if (densityReductionVec[3] == 96) {
+				densityReductionVec[3] = 85;
+			}else if (densityReductionVec[3] == 85) {
+				densityReductionVec[3] = 70;
+			}else if (densityReductionVec[3] == 70) {
+				densityReductionVec[3] = 60;
+			}else if (densityReductionVec[3] == 60) {
+				densityReductionVec[3] = 40;
+			}
+
+			if (densityReductionVec[3] == 40) {
+				currentModelName = std::to_string(std::stoi(currentModelName) + 1);
+				selectedModelName = currentModelName;
+				models.at(selectedModelName).bind();
+				selectedModeIndex = 2;
+				densityReductionVec[3] = 96;
+			}
+			modelUpdate = true;
+		}
 
 		if (selectedModeIndex != 0) {
 			if (ImGui::Button("Export OBJ")) {
