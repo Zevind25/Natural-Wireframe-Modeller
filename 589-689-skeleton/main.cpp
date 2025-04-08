@@ -205,9 +205,10 @@ int main() {
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
 	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
-	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
+	// models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
+	models.emplace("Test ..", ModelInfo("../models/untitled.obj"));
 	// models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
-	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
+	// models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
 	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
 	// models.emplace("Torus", ModelInfo("../models/torus.obj"));
 	// models.emplace("Exported", ModelInfo("../models/testExport.obj"));
@@ -241,7 +242,7 @@ int main() {
 
 	// Some variables for shading that ImGui may alter.
 	bool enableLightingControls = false;
-	glm::vec3 lightPos(0.f, 35.f, -35.f);
+	glm::vec3 lightPos(0.f, 131, 209);
 	glm::vec3 lightCol(1.f);
 	glm::vec3 diffuseCol(1.f, 0.f, 0.f);
 	float ambientStrength = 0.035f;
@@ -258,14 +259,14 @@ int main() {
 
 	//user controls
 	int wireRoundness = 3;
-	float wireThickness = 0.01;
-	float bSplineStepSize = 0.01;
+	float wireThickness = 1;
+	float bSplineStepSize = 1;
 	bool editPointMode = false;
 	//element 0 = inner half edge added to skip list
 	//element 1 = inner edge pair added to skip list
 	//element 2 = % skipped half edges
 	//element 3 = % skipped of skipped half edges
-	std::vector<int> densityReductionVec = {1, 1, 70, 0};
+	std::vector<int> densityReductionVec = {1, 1, 30, 0};
 	int order = 3;
 	int maxSplineLength = order + 1;
 
