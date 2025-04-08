@@ -98,8 +98,13 @@ public:
 
 	void viewPipeline() {
 		glm::mat4 M = glm::mat4(1.0);
-		glm::mat4 V = camera.getView();
-		glm::mat4 P = glm::perspective(glm::radians(45.0f), aspect, 0.01f, 1000.f);
+
+		glm::mat4 T = glm::translate(glm::mat4(1.0f), glm::vec3(100.0f, -50.0f, -200.0f));
+		glm::mat4 R = glm::rotate(glm::mat4(1.0f), glm::radians(25.0f), glm::vec3(0.5f, 0.5f, 0.0f));
+
+		glm::mat4 V = R * T * camera.getView();
+		glm::mat4 P = glm::perspective(glm::radians(45.0f), aspect, 0.01f, 1000.0f);
+
 		glUniformMatrix4fv(mLoc, 1, GL_FALSE, glm::value_ptr(M));
 		glUniformMatrix4fv(vLoc, 1, GL_FALSE, glm::value_ptr(V));
 		glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(P));
@@ -205,7 +210,7 @@ int main() {
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
 	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
-	// models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
+	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
 	models.emplace("1", ModelInfo("../models/art/dryopithecusTri.obj"));
 	models.emplace("2", ModelInfo("../models/art/aAfarensisTri.obj"));
 	models.emplace("3", ModelInfo("../models/art/homoErectusGeorgicusTri.obj"));
