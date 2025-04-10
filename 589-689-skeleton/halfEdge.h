@@ -17,7 +17,7 @@ struct halfEdgeInfo {
 struct vertexInfo {
     std::vector<int> heIDList;
     glm::vec3 coords;
-    glm::vec3 normal;
+    // glm::vec3 normal;
     glm::vec2 textureCoords;
 };
 

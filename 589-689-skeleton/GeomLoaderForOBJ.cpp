@@ -164,7 +164,7 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 				int vertUniqueID = idx.vertex_index;
 
 				//add the face normal
-				geom.vertexDict[vertUniqueID].normal += faceNormal;
+				// geom.vertexDict[vertUniqueID].normal += faceNormal;
 			}
 
 			faceUniqueID++;
@@ -192,7 +192,7 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 		glm::vec3 normal = glm::normalize((face1Normal + face2Normal) / float(2));
 
 		//edge normal (might become obsolete)
-		edge.second.normal = normal;
+		// edge.second.normal = normal;
 
 		//half edge normals
 		geom.halfEdgeDict[edge.second.initHEID].normal = normal;
@@ -200,9 +200,9 @@ CPU_Geometry GeomLoaderForOBJ::loadIntoCPUGeometry(std::string filename) {
 	}
 
 	//normalize all vertex normals (to complete the calculation)
-	for (auto& vert : geom.vertexDict) {
-		vert.second.normal = glm::normalize(vert.second.normal);
-	}
+	// for (auto& vert : geom.vertexDict) {
+	// 	vert.second.normal = glm::normalize(vert.second.normal);
+	// }
 
 	return geom;
 }
