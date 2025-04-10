@@ -464,12 +464,11 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         GenerateBSpline(bSplineStepSize, order, controlPoints.size(), &controlPoints, &curvePoints);
 
         //setting the first vertex normal
-        //FIXME: this should calculate some random shit for the first one
-            //idk if better place for this
-        // auto tangent = glm::normalize(curvePoints[1] - curvePoints[0]);
-        // glm::vec3 other = (std::abs(tangent.x) < std::abs(tangent.y)) ? glm::vec3(1,0,0) : glm::vec3(0,1,0);
-        // vertNormal = glm::normalize(glm::cross(tangent, other));
-        vertNormal = model->cpuGeom.vertexDict[currentHE->vertID].normal;
+        //instead of using the real first normal, calculate the drawing plane using the tangent
+            //makes it perpendicular to the tangent instead of being at some weird angle
+        auto tangent = glm::normalize(curvePoints[1] - curvePoints[0]);
+        glm::vec3 other = (std::abs(tangent.x) < std::abs(tangent.y)) ? glm::vec3(1,0,0) : glm::vec3(0,1,0);
+        vertNormal = glm::normalize(glm::cross(tangent, other));
 
         //clearing out the prev wire points so they dont randomly connect across the map
         //TODO: this can be removed if going to a half edge traverse
