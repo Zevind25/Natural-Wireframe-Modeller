@@ -499,35 +499,28 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
             if (i < curvePoints.size() - 2) {
                 v3 = curvePoints[i+2];
                 nextEdgeVec = glm::normalize((*v3) - v2);
-                rotAxis = glm::cross(edgeVec, nextEdgeVec);
 
                 //if the two vectors are the exact same or exact opp (happens at sharp turns sometimes)
                 //we only really care if they are the the same (it tries to rotate 360 degrees)
-                if (rotAxis == glm::vec3(0)) {
-                    if (edgeVec == nextEdgeVec) {
+                if (edgeVec == -nextEdgeVec) {
 
-                        //FIXME: there might be a bug in here still, found something else that is interesting
-                        rotAngle = 0;
-                        nextNormal = vertNormal;
-                    }else {
+                    //have to rotate the initial normal by pi/2 (90) to have it point "straight up"
+                        //this means i need a rotation axis around which to rotate it
+                            //could i not just use the rotation axis of the previous one???
+                    rotAngle = glm::half_pi<float>();
+                    nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
 
-                        //FIXME: there might be a bug in here still, found something else that is interesting
-                        rotAngle = glm::half_pi<float>();
-                        nextNormal = vertNormal;
-                    }
+                //saves calcs
+                }else if (edgeVec == nextEdgeVec) {
+
+                    rotAngle = 0;
+                    nextNormal = vertNormal;
+
+                //the default case where the angles are all good
                 }else {
 
                     rotAngle = glm::acos(glm::dot(edgeVec, nextEdgeVec));
-
-                    //if the two vectors arent quite parallel or towards each other
-                    //FIXME: this still might be wrong
-                        //might be because this will hit in cases where almost parallel and almost touching
-                        //added some shit to this, idk if better
-                    if (rotAngle > glm::half_pi<float>() && rotAxis.length() < 0.1) {
-                        rotAngle = -(rotAngle - glm::half_pi<float>());
-                    }else if (rotAngle > glm::half_pi<float>() && rotAxis.length() > 0.9){
-                        rotAngle = (rotAngle - glm::half_pi<float>());
-                    }
+                    rotAxis = glm::normalize(glm::cross(edgeVec, nextEdgeVec));
 
                     nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
                 }
@@ -539,29 +532,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //make sure the last one doesnt reuse the second last info
                 v3 = std::nullopt;
                 cornerWireThickness = wireThickness;
-            }
-
-            //testing shit left over
-            if (cornerWireThickness > (wireThickness * 100)) {
-
-                auto prevEdge = glm::normalize(curvePoints[i] - curvePoints[i - 1]);
-                auto prevAngle = glm::acos(glm::dot(edgeVec, prevEdge));
-
-                printf("prevAngle: %f\n", prevAngle);
-
-                printf("prevEdge: (%f, %f, %f)\n", prevEdge.x, prevEdge.y, prevEdge.z);
-
-                printf("edgeVec: (%f, %f, %f), nextEdgeVec: (%f, %f, %f)\n", 
-                       edgeVec.x, edgeVec.y, edgeVec.z, 
-                       nextEdgeVec.x, nextEdgeVec.y, nextEdgeVec.z);
-
-                printf("cross product: (%f, %f, %f)\n", rotAxis.x, rotAxis.y, rotAxis.z);
-
-                //somehow this is TWO PI, but i dont calc it? so its being copied over from the prev vert
-                    //FIXME: idk how its 2 pi
-                printf("rot angle: %f\n", rotAngle);
-
-                throw std::runtime_error("Something went wrong");
             }
 
             prevWireSectionPoints = CreateWireSection(roundness, wireThickness, &wireframeModel, outDir, vertNormal, v1, prevWireSectionPoints, v2, cornerWireThickness);
