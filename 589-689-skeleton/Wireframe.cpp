@@ -375,11 +375,8 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
 
     }
 
-    //FIXME:
-        //ive noticed that there are still some "tips" -> idk why or how
-
     //for each half edge
-    //FIXME: THERE IS A CASE WHERE I HAVE NOT ENOUGH EDGES TO MAKE ANOTHER CURVE OF GIVEN DEGREE
+    //TODO: THERE IS A CASE WHERE I HAVE NOT ENOUGH EDGES TO MAKE ANOTHER CURVE OF GIVEN DEGREE
         //either leave them blank or make it regular wires/reduce degree
         //or could let the control points act on it, but not draw the geometry for overlapping half edges
         //what i currently have is cycles are allowed, so this doesnt matter
@@ -501,7 +498,8 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
 
                 //if the two vectors are the exact same or exact opp (happens at sharp turns sometimes)
                 //we only really care if they are the the same (it tries to rotate 360 degrees)
-                if (edgeVec == -nextEdgeVec) {
+                //TODO: the two < 0.1f can be increased to deal with more sharp corners.
+                if (glm::length(edgeVec + nextEdgeVec) < 0.1f) {
 
                     //have to rotate the initial normal by pi/2 (90) to have it point "straight up"
                         //this means i need a rotation axis around which to rotate it
@@ -510,7 +508,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                     nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
 
                 //saves calcs
-                }else if (edgeVec == nextEdgeVec) {
+                }else if (glm::length(edgeVec - nextEdgeVec) < 0.1f) {
 
                     rotAngle = 0;
                     nextNormal = vertNormal;
@@ -527,6 +525,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //trig!
                 float radius = wireThickness/2.0f;
                 cornerWireThickness = 2 * (1 / (glm::cos(rotAngle/2.0f) * (1/radius)));
+
             }else {
                 //make sure the last one doesnt reuse the second last info
                 v3 = std::nullopt;
