@@ -171,7 +171,7 @@ private:
 
 };
 
-int main() {
+int main(int argc, char* argv[]) {
 	Log::debug("Starting main");
 
 	// WINDOW
@@ -183,7 +183,7 @@ int main() {
 	//MARK: windows vs linux
 
 	// SHADERS
-	//FIXME: I EDITED THIS BECAUSE MINE BUILDS DIFFERENTLY. SWAP THE COMMENTS FOR SUBMISSION
+	//FIXME: I EDITED THIS BECAUSE WINDOWS BUILDS DIFFERENTLY. SWAP THE COMMENTS FOR LINUX
 	// ShaderProgram shader("shaders/test.vert", "shaders/test.frag");
 	ShaderProgram shader("../shaders/test.vert", "../shaders/test.frag");
 
@@ -204,12 +204,17 @@ int main() {
 	// We have to use .at() and .emplace() instead of "[]" notation.
 	// See: https://stackoverflow.com/questions/29826155/why-a-default-constructor-is-needed-using-unordered-map-and-tuple
 	std::unordered_map<std::string, ModelInfo> models;
-	// models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
+	models.emplace("Test Triangle", ModelInfo("../models/testTri.obj"));
 	models.emplace("Test Cube", ModelInfo("../models/testCube.obj"));
-	// models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
+	models.emplace("Test 3 Triangles", ModelInfo("../models/test3Tri.obj"));
 	models.emplace("Cow", ModelInfo("../models/spot/spot_triangulated.obj"));
-	// models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
-	// models.emplace("Torus", ModelInfo("../models/torus.obj"));
+	models.emplace("Fish", ModelInfo("../models/blub/blub_triangulated.obj"));
+	models.emplace("Torus", ModelInfo("../models/torus.obj"));
+
+	//getting user file
+	if (argc >= 2) {
+		models.emplace("Your model", ModelInfo(argv[1]));
+	}
 	// models.emplace("Exported", ModelInfo("../models/testExport.obj"));
 
 	ModelInfo wireframeModel;
@@ -458,18 +463,25 @@ int main() {
 					//making sure if density reduction is turned off, its not hidden in the bg
 					densityReductionVec[2] = 0;
 				}
+
+				//if the regenerate wireframe button is clicked
+				if (ImGui::Button("Regenerate wireframe")) {
+				
+					modelUpdate = true;
+				}
 			}
 
 			//if the regenerate wireframe button is clicked
-			if (ImGui::Button("Regenerate wireframe")) {
+			//FIXME: expand density reduction to regular wireframe
+			// if (ImGui::Button("Regenerate wireframe")) {
 				
-				modelUpdate = true;
-			}
+			// 	modelUpdate = true;
+			// }
 		}
 
 		//MARK: misc UI
 
-		change |= ImGui::Checkbox("Edit the Points", &editPointMode);
+		// change |= ImGui::Checkbox("Edit the Points", &editPointMode);
 
 		if (selectedModeIndex != 0) {
 			if (ImGui::Button("Export OBJ")) {

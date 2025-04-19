@@ -326,7 +326,6 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
     ModelInfo wireframeModel = ModelInfo();
 
     //bspline related vars
-    int minSplineLength = order;
     int numSegmentsInCurve;
 
     //TODO: maybe swap to half edge traverse over whole mesh
@@ -401,7 +400,8 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
         outerVisitedHalfEdges.emplace(&model->cpuGeom.halfEdgeDict[currentHE->pairHEID]);
 
         //get the length of the bspline to create
-        numSegmentsInCurve = minSplineLength + std::rand() % maxSplineLength;
+        //FIXME: make sure the order is okay
+        numSegmentsInCurve = order + std::rand() % maxSplineLength;
 
         //making sure the control point list is reset
         controlPoints.clear();
@@ -499,7 +499,8 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                 //if the two vectors are the exact same or exact opp (happens at sharp turns sometimes)
                 //we only really care if they are the the same (it tries to rotate 360 degrees)
                 //TODO: the two < 0.1f can be increased to deal with more sharp corners.
-                if (glm::length(edgeVec + nextEdgeVec) < 0.1f) {
+                    //FIXME: having it breaks the base cube????
+                if (glm::length(edgeVec + nextEdgeVec) == 0){// < 0.1f) {
 
                     //have to rotate the initial normal by pi/2 (90) to have it point "straight up"
                         //this means i need a rotation axis around which to rotate it
@@ -508,7 +509,7 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
                     nextNormal = glm::normalize(glm::rotate(vertNormal, rotAngle, rotAxis));
 
                 //saves calcs
-                }else if (glm::length(edgeVec - nextEdgeVec) < 0.1f) {
+                }else if (glm::length(edgeVec - nextEdgeVec) == 0){// < 0.1f) {
 
                     rotAngle = 0;
                     nextNormal = vertNormal;
@@ -524,7 +525,11 @@ ModelInfo ConvertModelToNaturalWireframe(int roundness, float bSplineStepSize, f
 
                 //trig!
                 float radius = wireThickness/2.0f;
-                cornerWireThickness = 2 * (1 / (glm::cos(rotAngle/2.0f) * (1/radius)));
+                // cornerWireThickness = 2 * (1 / (glm::cos(rotAngle/2.0f) * (1/radius)));
+                //clamping the angle to prevent random massive wire chunks
+                float adjustedAngle = glm::clamp(rotAngle, 0.0f, glm::radians(160.0f));
+                cornerWireThickness = 2.0f / (glm::cos(adjustedAngle / 2.0f) * (1.0f / radius));
+
 
             }else {
                 //make sure the last one doesnt reuse the second last info
@@ -558,7 +563,7 @@ void ConvertWireframeToOBJ(ModelInfo* model, std::string fileLocation) {
     //file io
     std::fstream file;
     // file.open(fileLocation + "/wireframe.obj");
-    file.open("..\\models\\testExport.obj", std::ios::out);
+    file.open("..\\models\\Export.obj", std::ios::out);
 
     file << "o testExport\n";
 
