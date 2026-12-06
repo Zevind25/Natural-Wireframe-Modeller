@@ -1,0 +1,697 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:233 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Windows - 10.0.19045 - AMD64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+      Copyright (C) Microsoft Corporation. All rights reserved.
+      
+      Build started 2025-04-22 8:12:21 PM.
+      Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\3.28.1\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Creating directory "Debug\\CompilerIdC.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdC.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc142.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\3.28.1\\CompilerIdC\\CompilerIdC.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate".
+      Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\3.28.1\\CompilerIdC\\CompilerIdC.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:01.63
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/3.28.1/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+      Copyright (C) Microsoft Corporation. All rights reserved.
+      
+      Build started 2025-04-22 8:12:23 PM.
+      Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\3.28.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Creating directory "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc142.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\3.28.1\\CompilerIdCXX\\CompilerIdCXX.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate".
+      Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\3.28.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:01.44
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/3.28.1/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-1f5pzg"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-1f5pzg"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-1f5pzg'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_8e5b8.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:26 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1f5pzg\\cmTC_8e5b8.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_8e5b8.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1f5pzg\\Debug\\".
+          Creating directory "cmTC_8e5b8.dir\\Debug\\cmTC_8e5b8.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_8e5b8.dir\\Debug\\cmTC_8e5b8.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_8e5b8.dir\\Debug\\\\" /Fd"cmTC_8e5b8.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-3.28\\Modules\\CMakeCCompilerABI.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          CMakeCCompilerABI.c
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_8e5b8.dir\\Debug\\\\" /Fd"cmTC_8e5b8.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-3.28\\Modules\\CMakeCCompilerABI.c"
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1f5pzg\\Debug\\cmTC_8e5b8.exe" /INCREMENTAL /ILK:"cmTC_8e5b8.dir\\Debug\\cmTC_8e5b8.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-1f5pzg/Debug/cmTC_8e5b8.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-1f5pzg/Debug/cmTC_8e5b8.lib" /MACHINE:X64  /machine:x64 cmTC_8e5b8.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_8e5b8.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1f5pzg\\Debug\\cmTC_8e5b8.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_8e5b8.dir\\Debug\\cmTC_8e5b8.tlog\\unsuccessfulbuild".
+          Touching "cmTC_8e5b8.dir\\Debug\\cmTC_8e5b8.tlog\\cmTC_8e5b8.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1f5pzg\\cmTC_8e5b8.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.59
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-et97kz"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-et97kz"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-et97kz'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_1f515.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:28 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-et97kz\\cmTC_1f515.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_1f515.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-et97kz\\Debug\\".
+          Creating directory "cmTC_1f515.dir\\Debug\\cmTC_1f515.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_1f515.dir\\Debug\\cmTC_1f515.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_1f515.dir\\Debug\\\\" /Fd"cmTC_1f515.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-3.28\\Modules\\CMakeCXXCompilerABI.cpp"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          CMakeCXXCompilerABI.cpp
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_1f515.dir\\Debug\\\\" /Fd"cmTC_1f515.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-3.28\\Modules\\CMakeCXXCompilerABI.cpp"
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-et97kz\\Debug\\cmTC_1f515.exe" /INCREMENTAL /ILK:"cmTC_1f515.dir\\Debug\\cmTC_1f515.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-et97kz/Debug/cmTC_1f515.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-et97kz/Debug/cmTC_1f515.lib" /MACHINE:X64  /machine:x64 cmTC_1f515.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_1f515.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-et97kz\\Debug\\cmTC_1f515.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_1f515.dir\\Debug\\cmTC_1f515.tlog\\unsuccessfulbuild".
+          Touching "cmTC_1f515.dir\\Debug\\cmTC_1f515.tlog\\cmTC_1f515.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-et97kz\\cmTC_1f515.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.60
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/FindThreads.cmake:97 (CHECK_C_SOURCE_COMPILES)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "thirdparty/glfw-3.3.2/CMakeLists.txt:58 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-3c5gpt"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-3c5gpt"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/glfw-3.3.2/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-3c5gpt'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_9e6bd.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:31 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\cmTC_9e6bd.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_9e6bd.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\Debug\\".
+          Creating directory "cmTC_9e6bd.dir\\Debug\\cmTC_9e6bd.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_9e6bd.dir\\Debug\\cmTC_9e6bd.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_9e6bd.dir\\Debug\\\\" /Fd"cmTC_9e6bd.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          src.c
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_9e6bd.dir\\Debug\\\\" /Fd"cmTC_9e6bd.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\src.c"
+        G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\src.c(1,10): fatal error C1083: Cannot open include file: 'pthread.h': No such file or directory [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\cmTC_9e6bd.vcxproj]
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\cmTC_9e6bd.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\cmTC_9e6bd.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\src.c(1,10): fatal error C1083: Cannot open include file: 'pthread.h': No such file or directory [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3c5gpt\\cmTC_9e6bd.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.64
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/FindThreads.cmake:112 (CHECK_LIBRARY_EXISTS)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/FindThreads.cmake:175 (_threads_check_lib)"
+      - "thirdparty/glfw-3.3.2/CMakeLists.txt:58 (find_package)"
+    checks:
+      - "Looking for pthread_create in pthreads"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-fp3yda"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-fp3yda"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/glfw-3.3.2/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_PTHREADS_CREATE"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-fp3yda'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_74c0a.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:32 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\cmTC_74c0a.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_74c0a.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\Debug\\".
+          Creating directory "cmTC_74c0a.dir\\Debug\\cmTC_74c0a.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_74c0a.dir\\Debug\\cmTC_74c0a.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_74c0a.dir\\Debug\\\\" /Fd"cmTC_74c0a.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          CheckFunctionExists.c
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_74c0a.dir\\Debug\\\\" /Fd"cmTC_74c0a.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\CheckFunctionExists.c"
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\Debug\\cmTC_74c0a.exe" /INCREMENTAL /ILK:"cmTC_74c0a.dir\\Debug\\cmTC_74c0a.ilk" /NOLOGO pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-fp3yda/Debug/cmTC_74c0a.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-fp3yda/Debug/cmTC_74c0a.lib" /MACHINE:X64  /machine:x64 cmTC_74c0a.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: cannot open file 'pthreads.lib' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\cmTC_74c0a.vcxproj]
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\cmTC_74c0a.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\cmTC_74c0a.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: cannot open file 'pthreads.lib' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-fp3yda\\cmTC_74c0a.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.99
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/FindThreads.cmake:112 (CHECK_LIBRARY_EXISTS)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/FindThreads.cmake:176 (_threads_check_lib)"
+      - "thirdparty/glfw-3.3.2/CMakeLists.txt:58 (find_package)"
+    checks:
+      - "Looking for pthread_create in pthread"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-n6ugoy"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-n6ugoy"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/glfw-3.3.2/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_PTHREAD_CREATE"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-n6ugoy'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_0a4d9.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:34 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\cmTC_0a4d9.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_0a4d9.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\Debug\\".
+          Creating directory "cmTC_0a4d9.dir\\Debug\\cmTC_0a4d9.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_0a4d9.dir\\Debug\\cmTC_0a4d9.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_0a4d9.dir\\Debug\\\\" /Fd"cmTC_0a4d9.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          CheckFunctionExists.c
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_0a4d9.dir\\Debug\\\\" /Fd"cmTC_0a4d9.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\CheckFunctionExists.c"
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\Debug\\cmTC_0a4d9.exe" /INCREMENTAL /ILK:"cmTC_0a4d9.dir\\Debug\\cmTC_0a4d9.ilk" /NOLOGO pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-n6ugoy/Debug/cmTC_0a4d9.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-n6ugoy/Debug/cmTC_0a4d9.lib" /MACHINE:X64  /machine:x64 cmTC_0a4d9.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: cannot open file 'pthread.lib' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\cmTC_0a4d9.vcxproj]
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\cmTC_0a4d9.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\cmTC_0a4d9.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: cannot open file 'pthread.lib' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n6ugoy\\cmTC_0a4d9.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:01.11
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "thirdparty/fmt-7.0.3/support/cmake/cxx14.cmake:21 (check_cxx_compiler_flag)"
+      - "thirdparty/fmt-7.0.3/CMakeLists.txt:95 (include)"
+    checks:
+      - "Performing Test has_std_17_flag"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-ytaqzx"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-ytaqzx"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/fmt-7.0.3/support/cmake"
+    buildResult:
+      variable: "has_std_17_flag"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-ytaqzx'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_02578.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:36 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\cmTC_02578.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_02578.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\Debug\\".
+          Creating directory "cmTC_02578.dir\\Debug\\cmTC_02578.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_02578.dir\\Debug\\cmTC_02578.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D has_std_17_flag /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_02578.dir\\Debug\\\\" /Fd"cmTC_02578.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue  -std=c++17 "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\src.cxx"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          src.cxx
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D has_std_17_flag /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_02578.dir\\Debug\\\\" /Fd"cmTC_02578.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue  -std=c++17 "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\src.cxx"
+        cl : command line warning D9002: ignoring unknown option '-std=c++17' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\cmTC_02578.vcxproj]
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\Debug\\cmTC_02578.exe" /INCREMENTAL /ILK:"cmTC_02578.dir\\Debug\\cmTC_02578.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-ytaqzx/Debug/cmTC_02578.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-ytaqzx/Debug/cmTC_02578.lib" /MACHINE:X64  /machine:x64 cmTC_02578.dir\\Debug\\src.obj
+          cmTC_02578.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\Debug\\cmTC_02578.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_02578.dir\\Debug\\cmTC_02578.tlog\\unsuccessfulbuild".
+          Touching "cmTC_02578.dir\\Debug\\cmTC_02578.tlog\\cmTC_02578.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\cmTC_02578.vcxproj" (default targets).
+        
+        Build succeeded.
+        
+        "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\cmTC_02578.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line warning D9002: ignoring unknown option '-std=c++17' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ytaqzx\\cmTC_02578.vcxproj]
+        
+            1 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.81
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "thirdparty/fmt-7.0.3/support/cmake/cxx14.cmake:22 (check_cxx_compiler_flag)"
+      - "thirdparty/fmt-7.0.3/CMakeLists.txt:95 (include)"
+    checks:
+      - "Performing Test has_std_1z_flag"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-c1fbqj"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-c1fbqj"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/fmt-7.0.3/support/cmake"
+    buildResult:
+      variable: "has_std_1z_flag"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-c1fbqj'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_5d155.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:39 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\cmTC_5d155.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_5d155.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\Debug\\".
+          Creating directory "cmTC_5d155.dir\\Debug\\cmTC_5d155.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_5d155.dir\\Debug\\cmTC_5d155.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D has_std_1z_flag /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_5d155.dir\\Debug\\\\" /Fd"cmTC_5d155.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue  -std=c++1z "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\src.cxx"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          src.cxx
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D has_std_1z_flag /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_5d155.dir\\Debug\\\\" /Fd"cmTC_5d155.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue  -std=c++1z "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\src.cxx"
+        cl : command line warning D9002: ignoring unknown option '-std=c++1z' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\cmTC_5d155.vcxproj]
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\Debug\\cmTC_5d155.exe" /INCREMENTAL /ILK:"cmTC_5d155.dir\\Debug\\cmTC_5d155.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-c1fbqj/Debug/cmTC_5d155.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-c1fbqj/Debug/cmTC_5d155.lib" /MACHINE:X64  /machine:x64 cmTC_5d155.dir\\Debug\\src.obj
+          cmTC_5d155.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\Debug\\cmTC_5d155.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_5d155.dir\\Debug\\cmTC_5d155.tlog\\unsuccessfulbuild".
+          Touching "cmTC_5d155.dir\\Debug\\cmTC_5d155.tlog\\cmTC_5d155.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\cmTC_5d155.vcxproj" (default targets).
+        
+        Build succeeded.
+        
+        "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\cmTC_5d155.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line warning D9002: ignoring unknown option '-std=c++1z' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1fbqj\\cmTC_5d155.vcxproj]
+        
+            1 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.61
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "thirdparty/fmt-7.0.3/support/cmake/cxx14.cmake:52 (check_cxx_source_compiles)"
+      - "thirdparty/fmt-7.0.3/CMakeLists.txt:95 (include)"
+    checks:
+      - "Performing Test SUPPORTS_USER_DEFINED_LITERALS"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-w00lco"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-w00lco"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/fmt-7.0.3/support/cmake"
+    buildResult:
+      variable: "SUPPORTS_USER_DEFINED_LITERALS"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-w00lco'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_52637.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:41 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\cmTC_52637.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_52637.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\Debug\\".
+          Creating directory "cmTC_52637.dir\\Debug\\cmTC_52637.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_52637.dir\\Debug\\cmTC_52637.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D SUPPORTS_USER_DEFINED_LITERALS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_52637.dir\\Debug\\\\" /Fd"cmTC_52637.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\src.cxx"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          src.cxx
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D SUPPORTS_USER_DEFINED_LITERALS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_52637.dir\\Debug\\\\" /Fd"cmTC_52637.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\src.cxx"
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\Debug\\cmTC_52637.exe" /INCREMENTAL /ILK:"cmTC_52637.dir\\Debug\\cmTC_52637.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-w00lco/Debug/cmTC_52637.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-w00lco/Debug/cmTC_52637.lib" /MACHINE:X64  /machine:x64 cmTC_52637.dir\\Debug\\src.obj
+          cmTC_52637.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\Debug\\cmTC_52637.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_52637.dir\\Debug\\cmTC_52637.tlog\\unsuccessfulbuild".
+          Touching "cmTC_52637.dir\\Debug\\cmTC_52637.tlog\\cmTC_52637.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w00lco\\cmTC_52637.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.19
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "thirdparty/fmt-7.0.3/support/cmake/cxx14.cmake:62 (check_cxx_source_compiles)"
+      - "thirdparty/fmt-7.0.3/CMakeLists.txt:95 (include)"
+    checks:
+      - "Performing Test FMT_HAS_VARIANT"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-875fy0"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-875fy0"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/fmt-7.0.3/support/cmake"
+    buildResult:
+      variable: "FMT_HAS_VARIANT"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-875fy0'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_e62c4.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:43 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\cmTC_e62c4.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_e62c4.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\Debug\\".
+          Creating directory "cmTC_e62c4.dir\\Debug\\cmTC_e62c4.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_e62c4.dir\\Debug\\cmTC_e62c4.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D FMT_HAS_VARIANT /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_e62c4.dir\\Debug\\\\" /Fd"cmTC_e62c4.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue  -std=c++1z "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\src.cxx"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          src.cxx
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D FMT_HAS_VARIANT /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_e62c4.dir\\Debug\\\\" /Fd"cmTC_e62c4.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TP /errorReport:queue  -std=c++1z "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\src.cxx"
+        cl : command line warning D9002: ignoring unknown option '-std=c++1z' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\cmTC_e62c4.vcxproj]
+          The contents of <variant> are available only with C++17 or later.
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\Debug\\cmTC_e62c4.exe" /INCREMENTAL /ILK:"cmTC_e62c4.dir\\Debug\\cmTC_e62c4.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-875fy0/Debug/cmTC_e62c4.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-875fy0/Debug/cmTC_e62c4.lib" /MACHINE:X64  /machine:x64 cmTC_e62c4.dir\\Debug\\src.obj
+          cmTC_e62c4.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\Debug\\cmTC_e62c4.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_e62c4.dir\\Debug\\cmTC_e62c4.tlog\\unsuccessfulbuild".
+          Touching "cmTC_e62c4.dir\\Debug\\cmTC_e62c4.tlog\\cmTC_e62c4.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\cmTC_e62c4.vcxproj" (default targets).
+        
+        Build succeeded.
+        
+        "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\cmTC_e62c4.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line warning D9002: ignoring unknown option '-std=c++1z' [G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-875fy0\\cmTC_e62c4.vcxproj]
+        
+            1 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.30
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "thirdparty/fmt-7.0.3/CMakeLists.txt:174 (check_symbol_exists)"
+    checks:
+      - "Looking for _strtod_l"
+    directories:
+      source: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-yzimeu"
+      binary: "G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-yzimeu"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "G:/UNI/CPSC 589/589-final-proj/modules/;G:/UNI/CPSC 589/589-final-proj/thirdparty/fmt-7.0.3/support/cmake"
+    buildResult:
+      variable: "HAVE_STRTOD_L"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-yzimeu'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2019/Community/MSBuild/Current/Bin/MSBuild.exe" cmTC_495d7.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=16.0 /v:n
+        Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+        Copyright (C) Microsoft Corporation. All rights reserved.
+        
+        Build started 2025-04-22 8:12:45 PM.
+        Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\cmTC_495d7.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_495d7.dir\\Debug\\".
+          Creating directory "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\Debug\\".
+          Creating directory "cmTC_495d7.dir\\Debug\\cmTC_495d7.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_495d7.dir\\Debug\\cmTC_495d7.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_495d7.dir\\Debug\\\\" /Fd"cmTC_495d7.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\CheckSymbolExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30153 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          CheckSymbolExists.c
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_495d7.dir\\Debug\\\\" /Fd"cmTC_495d7.dir\\Debug\\vc142.pdb" /external:W1 /Gd /TC /errorReport:queue "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\CheckSymbolExists.c"
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Tools\\MSVC\\14.29.30133\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\Debug\\cmTC_495d7.exe" /INCREMENTAL /ILK:"cmTC_495d7.dir\\Debug\\cmTC_495d7.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-yzimeu/Debug/cmTC_495d7.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/CMakeScratch/TryCompile-yzimeu/Debug/cmTC_495d7.lib" /MACHINE:X64  /machine:x64 cmTC_495d7.dir\\Debug\\CheckSymbolExists.obj
+          cmTC_495d7.vcxproj -> G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\Debug\\cmTC_495d7.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_495d7.dir\\Debug\\cmTC_495d7.tlog\\unsuccessfulbuild".
+          Touching "cmTC_495d7.dir\\Debug\\cmTC_495d7.tlog\\cmTC_495d7.lastbuildstate".
+        Done Building Project "G:\\UNI\\CPSC 589\\589-final-proj\\build\\CMakeFiles\\CMakeScratch\\TryCompile-yzimeu\\cmTC_495d7.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.34
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Windows - 10.0.19045 - AMD64
+...

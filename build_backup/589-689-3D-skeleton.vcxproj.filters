@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Camera.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\GLDebug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\GLHandles.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\GeomLoaderForOBJ.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Geometry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Shader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\ShaderProgram.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Texture.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\VertexArray.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\VertexBuffer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Window.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Wireframe.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui_demo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui_draw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui_impl_glfw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui_impl_opengl3.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui_tables.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\imgui-1.89.2\imgui_widgets.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Camera.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\GLDebug.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\GLHandles.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\GeomLoaderForOBJ.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Geometry.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Log.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\ModelInfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Shader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\ShaderProgram.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Texture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\VertexArray.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\VertexBuffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Window.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\Wireframe.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\halfEdge.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\UNI\CPSC 589\589-final-proj\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="G:\UNI\CPSC 589\589-final-proj\589-689-skeleton\shaders" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{159EBA30-8D2A-3EFE-A6E4-A468A3593EA8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6BB95CF3-C185-30A6-9EF6-4208C13A14B0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

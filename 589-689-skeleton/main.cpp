@@ -189,8 +189,9 @@ int main() {
 
 	// SHADERS
 	//FIXME: I EDITED THIS BECAUSE MINE BUILDS DIFFERENTLY. SWAP THE COMMENTS FOR SUBMISSION
-	// ShaderProgram shader("shaders/test.vert", "shaders/test.frag");
-	ShaderProgram shader("../shaders/test.vert", "../shaders/test.frag");
+	//CURRENT ACTIVE VERSION IS THE VERSION THAT WORKS ON MY PC
+	 ShaderProgram shader("shaders/test.vert", "shaders/test.frag");
+	//ShaderProgram shader("../shaders/test.vert", "../shaders/test.frag");
 
 	auto cb = std::make_shared<Callbacks3D>(shader, window.getWidth(), window.getHeight());
 	// CALLBACKS

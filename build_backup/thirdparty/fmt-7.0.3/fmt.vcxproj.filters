@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\src\format.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\src\os.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\chrono.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\color.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\compile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\core.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\format.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\format-inl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\locale.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\os.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\ostream.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\posix.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\printf.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\include\fmt\ranges.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\README.rst" />
+    <None Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\fmt-7.0.3\ChangeLog.rst" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{159EBA30-8D2A-3EFE-A6E4-A468A3593EA8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6BB95CF3-C185-30A6-9EF6-4208C13A14B0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

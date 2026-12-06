@@ -1,0 +1,15 @@
+G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/589-689-3D-skeleton.dir
+G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/INSTALL.dir
+G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/ALL_BUILD.dir
+G:/UNI/CPSC 589/589-final-proj/build/CMakeFiles/ZERO_CHECK.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glad/CMakeFiles/glad.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glad/CMakeFiles/INSTALL.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glad/CMakeFiles/ALL_BUILD.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glfw-3.3.2/CMakeFiles/uninstall.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glfw-3.3.2/CMakeFiles/INSTALL.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glfw-3.3.2/CMakeFiles/ALL_BUILD.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glfw-3.3.2/src/CMakeFiles/glfw.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/glfw-3.3.2/src/CMakeFiles/INSTALL.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/fmt-7.0.3/CMakeFiles/fmt.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/fmt-7.0.3/CMakeFiles/INSTALL.dir
+G:/UNI/CPSC 589/589-final-proj/build/thirdparty/fmt-7.0.3/CMakeFiles/ALL_BUILD.dir

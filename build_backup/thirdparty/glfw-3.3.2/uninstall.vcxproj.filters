@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="G:\UNI\CPSC 589\589-final-proj\build\CMakeFiles\167cf4651f75c934d7bd667762bbed18\uninstall.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\UNI\CPSC 589\589-final-proj\thirdparty\glfw-3.3.2\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="G:\UNI\CPSC 589\589-final-proj\build\thirdparty\glfw-3.3.2\CMakeFiles\uninstall" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{ECA0594C-1F80-3FA2-8C64-EB90C891A0F1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
